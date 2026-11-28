@@ -1,5 +1,6 @@
 {
-  "events": [
+  "events": [],
+  "past": [
     {
       "cover": "https://images.lumacdn.com/uploads/ki/6c412341-62d3-433d-b3ac-9ed0bdded39a.png",
       "end": "2026-11-28T21:00:00.000Z",
@@ -9,9 +10,7 @@
       "timezone": "America/Argentina/Jujuy",
       "url": "https://luma.com/77sgrkkh",
       "where": "offline"
-    }
-  ],
-  "past": [
+    },
     {
       "cover": "https://images.lumacdn.com/uploads/2x/bbde4c1b-a4b8-4327-9c88-d696bcd70ada.png",
       "end": "2026-11-12T23:00:00.000Z",
@@ -30,16 +29,6 @@
       "start": "2026-11-01T12:00:00.000Z",
       "timezone": "America/Argentina/Jujuy",
       "url": "https://luma.com/0ymhr0t3",
-      "where": "offline"
-    },
-    {
-      "cover": "https://images.lumacdn.com/uploads/s8/23c3d657-e01b-4c1b-bfaf-12782ad49c0d.png",
-      "end": "2026-10-17T23:00:00.000Z",
-      "name": "Builder Session: Agents on Open Rails | Celo × Ripio | JUJUY",
-      "place": "MINTA Café & Coworking · San Salvador de Jujuy",
-      "start": "2026-10-17T21:00:00.000Z",
-      "timezone": "America/Argentina/Jujuy",
-      "url": "https://luma.com/u3o10dec",
       "where": "offline"
     }
   ]
