@@ -355,10 +355,8 @@ a.jd-logo:hover { background: #ffffff; }
 .jd-cta p { margin: 0; max-width: 520px; font-size: 17px; line-height: 1.55; }
 .jd-cta p a { color: var(--on-plum); font-family: var(--font-mono); font-weight: 700; text-decoration: none; border-bottom: 1.5px solid var(--orb-violet); }
 
-/* ---------- Footer: la ciudad en grabado ----------
-   The engraving across the bottom (assets/brand/footer-jujuy.webp) is printed in the brand
-   palette: the town in navy ink on the sunk paper of the site, the hills of the Quebrada in full
-   colour. Its paper is baked into the image, so the footer keeps the light palette in both themes. */
+/* ---------- Footer ----------
+   Navy ink on the sunk paper of the site; it keeps the light palette in both themes. */
 .jd-footer { --f-paper: #f1f0ea; --f-ink: #14134d; --f-muted: #4b4f86; position: relative; overflow: hidden; background: var(--f-paper); color: var(--f-ink); font: 500 15px/1.5 var(--font-sans); }
 .jd-footer a { color: var(--f-ink); text-decoration: none; }
 .jd-footer a:hover { color: var(--violet); }
@@ -373,10 +371,7 @@ a.jd-logo:hover { background: #ffffff; }
 .jd-footer__cols ul { display: flex; flex-direction: column; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
 .jd-footer__cols a { color: var(--f-muted); overflow-wrap: anywhere; }
 .jd-footer__cols a:hover { color: var(--violet); }
-.jd-footer__bar { position: relative; z-index: 1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin: 0 var(--space-12); padding: var(--space-4) 0; border-top: 1.5px solid var(--f-ink); font: 700 12px/1.4 var(--font-mono); letter-spacing: 1px; }
-.jd-footer__art { display: block; width: 100%; height: auto; aspect-ratio: 1024 / 353; margin-top: var(--space-2); object-fit: cover; object-position: 50% 100%; pointer-events: none; user-select: none;
-  /* the top edge of the engraving melts into the paper */
-  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 24%); mask-image: linear-gradient(180deg, transparent 0, #000 24%); }
+.jd-footer__bar { position: relative; z-index: 1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-3); margin: 0 var(--space-12); padding: var(--space-4) 0 var(--space-8); border-top: 1.5px solid var(--f-ink); font: 700 12px/1.4 var(--font-mono); letter-spacing: 1px; }
 @media (max-width: 1000px) {
   .jd-footer__top { grid-template-columns: 1fr; gap: var(--space-8); }
 }
@@ -384,7 +379,6 @@ a.jd-logo:hover { background: #ffffff; }
   .jd-footer__top { padding: var(--space-12) var(--space-4) var(--space-6); }
   .jd-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); }
   .jd-footer__bar { margin: 0 var(--space-4); }
-  .jd-footer__art { aspect-ratio: auto; height: 220px; object-position: 46% 100%; }
 }
 
 /* ---------- Encabezado de página interna con el sistema (ej. /eventos/) ---------- */

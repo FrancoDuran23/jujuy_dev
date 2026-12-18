@@ -2,6 +2,66 @@
   "events": [],
   "past": [
     {
+      "cover": "https://images.lumacdn.com/uploads/5r/a01abbdb-fc2a-44b4-a843-365e56612380.jpg",
+      "end": "2026-12-17T23:00:00.000Z",
+      "name": "Grok Bot Jujuy x UCASAL Meetup",
+      "place": "UCASAL · San Salvador de Jujuy",
+      "start": "2026-12-17T21:00:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/spacexai-r2kw",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/ki/6c412341-62d3-433d-b3ac-9ed0bdded39a.png",
+      "end": "2026-11-28T21:00:00.000Z",
+      "name": "Dev3pack Global Hackathon · Build Station San Salvador de Jujuy ⚡",
+      "place": "Ing. Mario Italo Palanca 10 · San Salvador de Jujuy",
+      "start": "2026-11-28T12:00:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/77sgrkkh",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/xr/b593c13f-fe62-4f2b-beeb-808b10d54d64.jpg",
+      "end": "2026-11-27T20:30:00.000Z",
+      "name": "Tucán Tech",
+      "place": "Casa Municipal de La Cultura · San Pedro de Jujuy",
+      "start": "2026-11-27T16:00:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/7im4j1cx",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/cz/0567b3e4-f867-4080-8c76-f8c34f7ad9f9.jpg",
+      "end": "2026-11-22T23:30:00.000Z",
+      "name": "Cursor Hackathon Jujuy",
+      "place": "Volcan",
+      "start": "2026-11-22T11:30:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/spacexai-zfyd",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/2x/bbde4c1b-a4b8-4327-9c88-d696bcd70ada.png",
+      "end": "2026-11-12T23:00:00.000Z",
+      "name": "Argentina Space Jujuy · rumbo a Argentina Space Salta 2026",
+      "place": "Centro de Convenciones Salta",
+      "start": "2026-11-11T10:00:00.000Z",
+      "timezone": "America/Argentina/Salta",
+      "url": "https://luma.com/ypwk9hms",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/my/c4c566b7-1390-4221-942b-1752adaad16e.jpg",
+      "end": "2026-11-16T02:59:00.000Z",
+      "name": "Pre-Hackatón Tren Solar",
+      "place": "",
+      "start": "2026-11-01T12:00:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/0ymhr0t3",
+      "where": "offline"
+    },
+    {
       "cover": "https://images.lumacdn.com/uploads/s8/23c3d657-e01b-4c1b-bfaf-12782ad49c0d.png",
       "end": "2026-10-17T23:00:00.000Z",
       "name": "Builder Session: Agents on Open Rails | Celo × Ripio | JUJUY",
@@ -29,6 +89,36 @@
       "start": "2026-10-03T12:00:00.000Z",
       "timezone": "America/Argentina/Jujuy",
       "url": "https://luma.com/metropolis-jujuy",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/9v/9fc473c0-82c1-49d3-b263-ed34461a65fc.jpg",
+      "end": "2026-09-30T02:00:00.000Z",
+      "name": "JUJUY TECH",
+      "place": "",
+      "start": "2026-09-29T23:00:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/sgpsottg",
+      "where": "online"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/e9/ae797719-522f-4c06-898c-124e0916c0fe.jpg",
+      "end": "2026-09-17T23:00:00.000Z",
+      "name": "Cabildo Tech Jujuy",
+      "place": "Museo del Cabildo de San Salvador de Jujuy",
+      "start": "2026-09-17T20:30:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/nb6w6cv6",
+      "where": "offline"
+    },
+    {
+      "cover": "https://images.lumacdn.com/uploads/fd/1aab902a-3ba3-4046-b2ad-b37ccc6af811.jpg",
+      "end": "2026-09-03T22:30:00.000Z",
+      "name": "Meet Up #1 · Primer Meet Up dev Jujuy",
+      "place": "FUNDACIÓN CIDEJ · San Salvador de Jujuy",
+      "start": "2026-09-03T21:00:00.000Z",
+      "timezone": "America/Argentina/Jujuy",
+      "url": "https://luma.com/g134i1ef",
       "where": "offline"
     }
   ]

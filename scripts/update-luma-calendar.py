@@ -11,6 +11,9 @@ events owned by the calendar, so events featured from other calendars (e.g. one
 hosted by Celo) are carried over from the file already published on the
 luma-calendar branch once they end.
 
+Events hosted by the organizers on their own Luma profiles (HOSTS) are added too,
+since many of them live on other calendars (a sponsor's, a university's).
+
 Usage: update-luma-calendar.py [destino.json] [--previous publicado.json]
 (without --previous it reads the published file from PUBLISHED).
 """
@@ -25,9 +28,12 @@ from datetime import datetime, timezone
 
 CALENDAR_ID = "cal-6uikyEp5iGq89tc"
 API = "https://api.lu.ma/calendar/get-items"
+HOST_API = "https://api.lu.ma/user/profile/events-hosting"
+# Luma user ids of organizers whose hosted events also belong on the site (Franco Duran).
+HOSTS = ("usr-prKZoqdKfRFQmAz",)
 TZ_FALLBACK = "America/Argentina/Jujuy"
 PUBLISHED = "https://raw.githubusercontent.com/FrancoDuran23/jujuy_dev/luma-calendar/proximos.json"
-PAST_LIMIT = 3
+PAST_LIMIT = 12
 ONLINE_TYPES = ("online", "meet", "zoom")
 
 
@@ -45,15 +51,15 @@ def get_json(url):
     raise RuntimeError("unreachable")
 
 
-def fetch_entries(period, max_pages):
+def fetch_entries(period, max_pages, api=API, owner=("calendar_api_id", CALENDAR_ID)):
     """period is "future" or "past". Luma lists past events newest first."""
     entries = []
     cursor = None
     for _ in range(max_pages):
-        params = {"calendar_api_id": CALENDAR_ID, "period": period, "pagination_limit": "50" if period == "future" else "20"}
+        params = {owner[0]: owner[1], "period": period, "pagination_limit": "50" if period == "future" else "20"}
         if cursor:
             params["pagination_cursor"] = cursor
-        data = get_json(API + "?" + urllib.parse.urlencode(params))
+        data = get_json(api + "?" + urllib.parse.urlencode(params))
         if not isinstance(data, dict) or not isinstance(data.get("entries"), list):
             raise ValueError("Respuesta inesperada de Luma para period=" + period)
         entries.extend(data["entries"])
@@ -171,20 +177,27 @@ def load_previous(path):
     return rows
 
 
+def host_entries(period, max_pages):
+    entries = []
+    for user in HOSTS:
+        entries.extend(fetch_entries(period, max_pages, HOST_API, ("user_api_id", user)))
+    return entries
+
+
 def build(previous_path=None):
-    upcoming = []
-    for entry in fetch_entries("future", 10):
+    upcoming = {}
+    for entry in fetch_entries("future", 10) + host_entries("future", 2):
         row = row_of(entry)
         if row and not ended(row):
-            upcoming.append(row)
-    upcoming.sort(key=lambda row: row["start"])
+            upcoming.setdefault(row["url"], row)
+    upcoming = sorted(upcoming.values(), key=lambda row: row["start"])
 
     past = {}
-    for entry in fetch_entries("past", 1):
+    for entry in fetch_entries("past", 1) + host_entries("past", 1):
         row = row_of(entry)
         if row and ended(row):
             row.pop("waitlist", None)
-            past[row["url"]] = row
+            past.setdefault(row["url"], row)
     # Events featured from other calendars vanish from Luma's past list; keep the ones we already published.
     for row in load_previous(previous_path):
         if ended(row) and row["url"] not in past:

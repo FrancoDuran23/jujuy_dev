@@ -12,6 +12,7 @@
   var WEEKDAYS_LONG = { Sun: "Domingo", Mon: "Lunes", Tue: "Martes", Wed: "Miércoles", Thu: "Jueves", Fri: "Viernes", Sat: "Sábado" };
   var MONTHS_LONG = { Jan: "Enero", Feb: "Febrero", Mar: "Marzo", Apr: "Abril", May: "Mayo", Jun: "Junio", Jul: "Julio", Aug: "Agosto", Sep: "Septiembre", Oct: "Octubre", Nov: "Noviembre", Dec: "Diciembre" };
   var JUJUY = "America/Argentina/Jujuy";
+  // Each list shows this many past events unless it sets data-past-limit (eventos/ shows them all).
   var PAST_LIMIT = 3;
 
   function load(url) {
@@ -234,10 +235,11 @@
   function renderPast() {
     var events = Object.keys(pastPool).map(function (key) { return pastPool[key]; }).sort(function (a, b) {
       return String(b.start).localeCompare(String(a.start));
-    }).slice(0, PAST_LIMIT);
+    });
     pastLists.forEach(function (list) {
+      var limit = parseInt(list.getAttribute("data-past-limit"), 10) || PAST_LIMIT;
       list.textContent = "";
-      events.forEach(function (event) {
+      events.slice(0, limit).forEach(function (event) {
         var card = list.hasAttribute("data-jd") ? renderJdCard(event, true) : renderCard(event);
         if (card) list.appendChild(card);
       });
