@@ -1,6 +1,6 @@
 # JujuyDev — guía de diseño
 
-JujuyDev es la comunidad tech de San Salvador de Jujuy: meetups, workshops y hackatones para más de 600 devs, diseñadores y curiosos del norte argentino. La marca combina dos mundos: **pósters editoriales** (papel cálido, tipografía condensada negra enorme, fotos en blanco y negro y un orbe degradado magenta→azul) y una **mascota holográfica**, la llama con antiparras arcoíris. Este sistema arma la web de jujuy.dev con esa mezcla, tomando la estructura de landing de comunidades como CuyoConnect (hero → quiénes somos → eventos → galería → FAQ → contacto).
+JujuyDev es la comunidad tech de San Salvador de Jujuy: meetups, workshops y hackatones para más de 800 devs, diseñadores y curiosos del norte argentino. La marca combina dos mundos: **pósters editoriales** (papel cálido, tipografía condensada negra enorme, fotos en blanco y negro y un orbe degradado magenta→azul) y una **mascota holográfica**, la llama con antiparras arcoíris. Este sistema arma la web de jujuy.dev con esa mezcla, tomando la estructura de landing de comunidades como CuyoConnect (hero → quiénes somos → eventos → galería → FAQ → contacto).
 
 ## Voz y contenido
 
