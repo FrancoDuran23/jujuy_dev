@@ -32,7 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tokens.css?v=2026-10-17">
   <link rel="stylesheet" href="../css/jd.css?v=2026-10-26">
-  <script src="../assets/calendario.js?v=2026-10-17b" defer></script>
+  <script src="../assets/calendario.js?v=2026-12-18" defer></script>
 </head>
 <body>
 <div class="jd">
@@ -95,7 +95,7 @@
       <!-- Latest past events from the same Luma calendar ("past" in the JSON); shown only when there are some. -->
       <div data-past-block hidden style="margin-top: var(--space-12)">
         <span class="jd-cue jd-subhead">Últimos encuentros</span>
-        <div class="jd-stack" data-past-list data-jd></div>
+        <div class="jd-stack" data-past-list data-past-limit="12" data-jd></div>
       </div>
     </section>
 
