@@ -86,7 +86,7 @@
   <link rel="preload" as="image" href="assets/brand/jujuydev-llama-hd.webp" type="image/webp">
   <!-- Bump the version whenever the CSS changes, so browsers do not keep a stale copy. -->
   <link rel="stylesheet" href="css/tokens.css?v=2026-10-17">
-  <link rel="stylesheet" href="css/jd.css?v=2026-12-21">
+  <link rel="stylesheet" href="css/jd.css?v=2026-12-21c">
 </head>
 <body>
 <div class="jd">
@@ -175,10 +175,16 @@
     <div class="jd-section__head">
       <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Ciclo de IA<br><span class="jd-hl">por verticales</span></h2></div>
     </div>
-    <p class="jd-lead">Llevamos IA de frontera y automatizaciones a las industrias productivas de Jujuy para mejorar la productividad y generar más economía real. El gobierno participa como parte del ecosistema, junto a universidades, empresas y cámaras.</p>
-    <div class="jd-verticales">
-      <span>Minería</span><span>Comercio</span><span>Turismo</span><span>Agro</span>
-      <span>Industria</span><span>Salud</span><span>Construcción</span><span>Energía</span>
+    <p class="jd-lead">Mirá lo que estamos haciendo acá en Jujuy. Arrancamos por las industrias que mueven la provincia y armamos una mesa para cada una, con gente que decide y gente que pone la IA a trabajar.</p>
+    <div class="jd-verticales" id="verticales-grid">
+      <button class="jd-vertical" type="button" data-vertical="mineria"><canvas aria-hidden="true"></canvas><strong>Minería</strong><span>Litio y salares</span></button>
+      <button class="jd-vertical" type="button" data-vertical="comercio"><canvas aria-hidden="true"></canvas><strong>Comercio</strong><span>Flujos y clientes</span></button>
+      <button class="jd-vertical" type="button" data-vertical="turismo"><canvas aria-hidden="true"></canvas><strong>Turismo</strong><span>Quebrada y ruta</span></button>
+      <button class="jd-vertical" type="button" data-vertical="agro"><canvas aria-hidden="true"></canvas><strong>Agro</strong><span>Caña de azúcar y tabaco</span></button>
+      <button class="jd-vertical" type="button" data-vertical="industria"><canvas aria-hidden="true"></canvas><strong>Industria</strong><span>Línea automatizada</span></button>
+      <button class="jd-vertical" type="button" data-vertical="salud"><canvas aria-hidden="true"></canvas><strong>Salud</strong><span>Pulso y datos</span></button>
+      <button class="jd-vertical" type="button" data-vertical="construccion"><canvas aria-hidden="true"></canvas><strong>Construcción</strong><span>Estructura y obra</span></button>
+      <button class="jd-vertical" type="button" data-vertical="energia"><canvas aria-hidden="true"></canvas><strong>Energía</strong><span>Solar y flujo</span></button>
     </div>
     <div class="jd-pillars jd-vertical-feature">
       <div class="jd-pillar">
@@ -206,10 +212,27 @@
       <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Hackatón en el<br><span class="jd-hl">Tren Solar</span></h2></div>
     </div>
     <p class="jd-lead">La primera hackatón en un tren de Latinoamérica, a bordo del Tren Solar de la Quebrada. Equipos de Jujuy trabajaron sobre problemas reales mientras el tren cruzaba la Quebrada.</p>
-    <div class="jd-gallery jd-gallery--tren">
-      <figure class="jd-tile jd-gallery__big"><img src="assets/fotos/tren-solar-01.webp" alt="El Tren Solar de la Quebrada detenido, visto de frente" width="1400" height="1750" style="object-position:50% 40%" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/tren-solar-02.webp" alt="Participantes trabajando con notebooks dentro del Tren Solar" width="1080" height="1350" style="object-position:50% 35%" loading="lazy"></figure>
-      <figure class="jd-tile jd-gallery__wide"><img src="assets/fotos/tren-solar-03.webp" alt="Foto grupal de la hackatón del Tren Solar" width="1800" height="1012" style="object-position:50% 45%" loading="lazy"></figure>
+    <div class="jd-tren-bento" data-tren-gallery>
+      <button class="jd-tren-shot jd-tren-shot--hero" type="button" data-full="assets/fotos/tren-quebrada-01.webp"><img src="assets/fotos/tren-quebrada-01.webp" alt="El Tren Solar cruzando la Quebrada, visto desde el aire" style="object-position:50% 55%" loading="lazy"></button>
+      <button class="jd-tren-shot jd-tren-shot--tall" type="button" data-full="assets/fotos/tren-franco-bandera.webp"><img src="assets/fotos/tren-franco-bandera.webp" alt="Dos personas con la bandera argentina frente a los cerros de la Quebrada" style="object-position:50% 28%" loading="lazy"></button>
+      <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-hackathon-01.webp"><img src="assets/fotos/tren-hackathon-01.webp" alt="Dos participantes trabajando con notebooks a bordo del Tren Solar" style="object-position:50% 35%" loading="lazy"></button>
+      <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-hackathon-02.webp"><img src="assets/fotos/tren-hackathon-02.webp" alt="Participante concentrado frente a una notebook en el Tren Solar" style="object-position:55% 30%" loading="lazy"></button>
+      <button class="jd-tren-shot jd-tren-shot--wide" type="button" data-full="assets/fotos/tren-solar-03.webp"><img src="assets/fotos/tren-solar-03.webp" alt="Foto grupal de la hackatón del Tren Solar" style="object-position:50% 28%" loading="lazy"></button>
+      <button class="jd-tren-shot jd-tren-shot--tall" type="button" data-full="assets/fotos/tren-franco-entrevista.webp"><img src="assets/fotos/tren-franco-entrevista.webp" alt="Entrevista junto al edificio de la estación, con el cerro de fondo" style="object-position:50% 32%" loading="lazy"></button>
+      <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-hackathon-05.webp"><img src="assets/fotos/tren-hackathon-05.webp" alt="Equipos trabajando en mesas durante la hackatón" style="object-position:40% 40%" loading="lazy"></button>
+      <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-quebrada-03.webp"><img src="assets/fotos/tren-quebrada-03.webp" alt="El Tren Solar detenido en la estación de la Quebrada" style="object-position:40% 50%" loading="lazy"></button>
+      <div class="jd-tren-extra" data-tren-extra hidden>
+        <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-hackathon-03.webp"><img src="assets/fotos/tren-hackathon-03.webp" alt="Participante con notebook bajo los árboles, durante la hackatón" style="object-position:60% 30%" loading="lazy"></button>
+        <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-hackathon-04.webp"><img src="assets/fotos/tren-hackathon-04.webp" alt="Participante trabajando con una notebook frente a los cerros" style="object-position:55% 28%" loading="lazy"></button>
+        <button class="jd-tren-shot jd-tren-shot--wide" type="button" data-full="assets/fotos/tren-hackathon-06.webp"><img src="assets/fotos/tren-hackathon-06.webp" alt="Mesas de trabajo con notebooks durante la hackatón" style="object-position:50% 45%" loading="lazy"></button>
+        <button class="jd-tren-shot jd-tren-shot--tall" type="button" data-full="assets/fotos/tren-solar-01.webp"><img src="assets/fotos/tren-solar-01.webp" alt="El Tren Solar de la Quebrada detenido, visto de frente" style="object-position:50% 40%" loading="lazy"></button>
+        <button class="jd-tren-shot" type="button" data-full="assets/fotos/tren-solar-02.webp"><img src="assets/fotos/tren-solar-02.webp" alt="Participantes trabajando con notebooks dentro del Tren Solar" style="object-position:50% 35%" loading="lazy"></button>
+      </div>
+      <button class="jd-btn jd-btn--secondary jd-tren-more" type="button" data-tren-more aria-expanded="false">Ver más fotos</button>
+    </div>
+    <div class="jd-tren-lightbox" data-tren-lightbox hidden>
+      <button class="jd-tren-lightbox__close" type="button" data-close>Cerrar</button>
+      <img alt="">
     </div>
   </section>
 
@@ -516,5 +539,7 @@
   <script src="assets/jd-nav.js?v=2026-10-17c" defer></script>
   <script src="assets/jd-home.js?v=2026-12-21b" defer></script>
   <script src="assets/calendario.js?v=2026-12-18" defer></script>
+  <script src="assets/tren-gallery.js?v=2026-12-21" defer></script>
+  <script type="module" src="assets/verticales-3d.js?v=2026-12-21"></script>
 </body>
 </html>
