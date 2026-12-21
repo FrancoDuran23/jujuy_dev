@@ -423,6 +423,9 @@ a.jd-logo:hover { background: #ffffff; }
 .jd-footer { --f-paper: #f1f0ea; --f-ink: #14134d; --f-muted: #4b4f86; position: relative; overflow: hidden; background: var(--f-paper); color: var(--f-ink); font: 500 15px/1.5 var(--font-sans); }
 .jd-footer a { color: var(--f-ink); text-decoration: none; }
 .jd-footer a:hover { color: var(--violet); }
+/* Banda panorámica (la ilustración del og:image): su fondo crema coincide con el del footer y los bordes se funden. */
+.jd-footer__art { position: relative; z-index: 0; margin: 0; padding-top: var(--space-8); line-height: 0; }
+.jd-footer__art img { display: block; width: 100%; height: auto; pointer-events: none; user-select: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 7%, #000 93%, transparent 100%); }
 .jd-footer__top { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 2fr); gap: var(--space-12); padding: var(--space-16) var(--space-12) var(--space-8); }
 .jd-footer__brand { display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
 .jd-footer__brand img { height: 34px; width: auto; display: block; }
@@ -439,6 +442,8 @@ a.jd-logo:hover { background: #ffffff; }
   .jd-footer__top { grid-template-columns: 1fr; gap: var(--space-8); }
 }
 @media (max-width: 640px) {
+  .jd-footer__art { padding-top: var(--space-6); }
+  .jd-footer__art img { height: 150px; object-fit: cover; object-position: 50% 50%; }
   .jd-footer__top { padding: var(--space-12) var(--space-4) var(--space-6); }
   .jd-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-8) var(--space-4); }
   .jd-footer__bar { margin: 0 var(--space-4); }
