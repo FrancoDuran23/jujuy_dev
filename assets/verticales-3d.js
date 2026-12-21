@@ -489,11 +489,11 @@
     return {
       owner(base, amp, phase) { owners.push({ base: base.clone(), amp, phase, m: new THREE.Matrix4() }); return owners.length - 1; },
       add(im, index, owner) { const initial = new THREE.Matrix4(); im.getMatrixAt(index, initial); records.push({ im, index, owner, initial }); },
-      update(t) {
+      update(t, gain = 1) {
         const tmp = new THREE.Matrix4();
         owners.forEach((o) => {
-          const ax = Math.sin(t * 0.9 + o.phase) * o.amp;
-          const az = Math.cos(t * 0.7 + o.phase * 1.3) * o.amp * 0.6;
+          const ax = Math.sin(t * 0.9 + o.phase) * o.amp * gain;
+          const az = Math.cos(t * 0.7 + o.phase * 1.3) * o.amp * 0.6 * gain;
           o.m.makeTranslation(o.base.x, o.base.y, o.base.z);
           o.m.multiply(tmp.makeRotationFromEuler(new THREE.Euler(az, 0, ax)));
           o.m.multiply(tmp.makeTranslation(-o.base.x, -o.base.y, -o.base.z));
@@ -516,6 +516,10 @@
     g.add(terrain(80, (x, z) => edgeMask(x, z) * 0.012 * fbm(x * 3 + 5, z * 3), saltMat));
 
     const rimMat = std({ color: 0xf6f2ea, roughness: 0.7, bumpMap: T.grain, bumpScale: 0.6 });
+    const ripple = T.grain.clone();
+    ripple.needsUpdate = true;
+    ripple.repeat.set(5, 5);
+    const waters = [];
     const ponds = [
       { x: -0.55, z: -0.5, h: 0.1, color: 0x2fd0e4 },
       { x: 0.17, z: -0.5, h: 0.08, color: 0x18b4d6 },
@@ -531,12 +535,14 @@
       g.add(mesh(frameGeo, rimMat, p.x, 0, p.z));
       const bed = mesh(flatSlab(w - 0.07, d - 0.07, p.h - 0.03, 0.045, 0.004), std({ color: 0xeee7da, roughness: 0.9 }), p.x, 0, p.z);
       g.add(bed);
-      const water = mesh(new THREE.ShapeGeometry(roundedRect(w - 0.08, d - 0.08, 0.045), 10), phys({
+      const waterMat = phys({
         color: p.color, roughness: 0.06, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.04,
-        emissive: p.color, emissiveIntensity: 0.32, envMapIntensity: 1.2,
-      }), p.x, p.h - 0.012, p.z, false);
+        emissive: p.color, emissiveIntensity: 0.32, envMapIntensity: 1.2, bumpMap: ripple, bumpScale: 0.35,
+      });
+      const water = mesh(new THREE.ShapeGeometry(roundedRect(w - 0.08, d - 0.08, 0.045), 10), waterMat, p.x, p.h - 0.012, p.z, false);
       water.rotation.x = -Math.PI / 2;
       g.add(water);
+      waters.push(waterMat);
     });
 
     const silo = [[0, 0], [0.13, 0], [0.13, 0.02], [0.12, 0.03], [0.12, 0.44], [0.115, 0.48], [0.08, 0.54], [0.03, 0.57], [0, 0.575]];
@@ -594,7 +600,27 @@
     const halo = mesh(new THREE.PlaneGeometry(0.75, 0.75), glowMat(0x6fe6f5, 0.45, 0x5fd8ea, 0.5), -0.62, 0.012, 0.82, false);
     halo.rotation.x = -Math.PI / 2;
     g.add(halo);
-    return { group: g, update() {} };
+    const floaters = [[-0.7, 0.3, 0.78, 1.1], [-0.54, 0.4, 0.88, 0.8], [-0.62, 0.5, 0.74, 0.6]].map(([x, y, z, sc], i) => {
+      const c = new THREE.Mesh(crystalGeo, crystalMat);
+      c.position.set(x, y, z);
+      c.scale.setScalar(sc);
+      c.rotation.z = 0.25 * (i - 1);
+      c.castShadow = true;
+      g.add(c);
+      return { c, y, phase: i * 2.1 };
+    });
+    return {
+      group: g,
+      update(t, camera, energy = 0) {
+        ripple.offset.set(t * 0.03, t * 0.017);
+        waters.forEach((m, i) => { m.emissiveIntensity = 0.3 + (0.1 + 0.08 * energy) * Math.sin(t * 1.3 + i * 1.7); });
+        floaters.forEach(({ c, y, phase }) => {
+          c.position.y = y + Math.sin(t * 0.9 + phase) * 0.035;
+          c.rotation.y = t * 0.45 + phase;
+        });
+        glow.intensity = 0.9 + 0.25 * Math.sin(t * 1.6);
+      },
+    };
   }
 
   /* ---------- 2. Agro ---------- */
@@ -736,7 +762,7 @@
       }
     });
     [tLeaves, stems, flowers].forEach((m) => { m.castShadow = true; m.receiveShadow = true; g.add(m); });
-    return { group: g, update: (t) => sway.update(t) };
+    return { group: g, update: (t, camera, energy = 0) => sway.update(t, 1 + 0.9 * energy) };
   }
 
   /* ---------- 3. Turismo ---------- */
@@ -866,7 +892,7 @@
       }
     });
 
-    const lead = trainCar(true), tail = trainCar(false);
+    const lead = trainCar(true), tail = trainCar(true);
     lead.scale.setScalar(1.4);
     tail.scale.setScalar(1.4);
     g.add(lead, tail);
@@ -880,6 +906,7 @@
       const u = 0.18 + 0.64 * (0.5 - 0.5 * Math.cos(t * 0.22));
       place(lead, u);
       place(tail, Math.max(0, u - 0.5 / length));
+      tail.rotation.y += Math.PI;
     };
     update(1.2);
     return { group: g, update };
@@ -1053,11 +1080,15 @@
     fanShape.lineTo(0.115, 0);
     fanShape.closePath();
     const laserMat = new THREE.MeshBasicMaterial({ color: 0x55eaff, transparent: true, opacity: 0.3, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false });
-    const laser = new THREE.Mesh(new THREE.ShapeGeometry(fanShape), laserMat);
-    laser.position.set(gx, beltY + 0.016, beltZ);
+    const fanGeo = new THREE.ShapeGeometry(fanShape);
+    fanGeo.translate(0, -0.29, 0);
+    const laser = new THREE.Mesh(fanGeo, laserMat);
+    laser.position.set(gx, beltY + 0.306, beltZ);
+    laser.rotation.order = "YXZ";
     laser.rotation.y = Math.PI / 2;
     g.add(laser);
-    g.add(mesh(new THREE.BoxGeometry(0.006, 0.002, 0.23), new THREE.MeshBasicMaterial({ color: 0x9ff6ff, toneMapped: false }), gx, beltY + 0.017, beltZ, false));
+    const scanLine = mesh(new THREE.BoxGeometry(0.006, 0.002, 0.23), new THREE.MeshBasicMaterial({ color: 0x9ff6ff, toneMapped: false }), gx, beltY + 0.017, beltZ, false);
+    g.add(scanLine);
 
     const pallet = new THREE.Group();
     pallet.position.set(0.66, 0.004, 0.56);
@@ -1134,6 +1165,8 @@
         part.scale.setScalar(smooth(-1.0, -0.88, x) * smooth(1.0, 0.88, x));
       });
       laserMat.opacity = 0.22 + 0.12 * Math.sin(t * 14);
+      laser.rotation.x = Math.sin(t * 1.8) * 0.3;
+      scanLine.position.x = gx - 0.29 * Math.sin(laser.rotation.x);
     };
     update(1);
     return { group: g, update };
@@ -1353,7 +1386,11 @@
     top.add(beams([[V(0.86, hookY - 0.04, 0), V(0.7, hookY - 0.13, 0)], [V(0.86, hookY - 0.04, 0), V(1.02, hookY - 0.13, 0)]], 0.0018, M.darkSteel, 4));
     return {
       group: g,
-      update(t) { top.rotation.y = 0.32 + Math.sin(t * 0.28) * 0.22; },
+      update(t) {
+        top.rotation.y = 0.32 + Math.sin(t * 0.28) * 0.22;
+        ibeam.rotation.y = Math.PI / 2 + Math.sin(t * 0.5) * 0.35;
+        ibeam.rotation.x = Math.sin(t * 0.9) * 0.04;
+      },
     };
   }
 
@@ -1403,7 +1440,8 @@
 
     const sunPos = V(-0.92, 1.25, -0.8);
     const sunMat = themedMat(new THREE.MeshBasicMaterial({ color: 0xfff0c8, toneMapped: false }), { color: 0xffb13d }, { color: 0xfff0c8 });
-    g.add(mesh(new THREE.SphereGeometry(0.11, 32, 24), sunMat, sunPos.x, sunPos.y, sunPos.z, false));
+    const sun = mesh(new THREE.SphereGeometry(0.11, 32, 24), sunMat, sunPos.x, sunPos.y, sunPos.z, false);
+    g.add(sun);
     const haloMat = (opacity, lightOpacity) => themedMat(
       new THREE.SpriteMaterial({ map: T.glow, color: 0xffc46b, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }),
       { color: 0xffa634, opacity: lightOpacity, blending: THREE.NormalBlending },
@@ -1452,7 +1490,9 @@
           }
         });
         sparks.instanceMatrix.needsUpdate = true;
-        halo.scale.setScalar(0.62 + Math.sin(t * 1.4) * 0.03);
+        halo.scale.setScalar(0.62 + Math.sin(t * 1.4) * 0.06);
+        halo2.scale.setScalar(1.25 + Math.sin(t * 1.4 + 0.8) * 0.1);
+        sun.scale.setScalar(1 + Math.sin(t * 1.4) * 0.04);
       },
     };
   }
@@ -1464,7 +1504,7 @@
     comercio: { build: buildComercio, key: 0xffe4c8, el: 0.56 },
     industria: { build: buildIndustria, key: 0xfff0e0, rim: 0x9db8ff, el: 0.58 },
     salud: { build: buildSalud, key: 0xf0f6ff, rim: 0x7fefff },
-    construccion: { build: buildConstruccion, key: 0xffe6c8 },
+    construccion: { build: buildConstruccion, key: 0xffe6c8, poses: [5.61, 16.83] },
     energia: { build: buildEnergia, key: 0xffd49a, keyI: 2.8, keyPos: V(-1.2, 4.4, 2.6) },
   };
 
@@ -1556,14 +1596,24 @@
     });
     return pts;
   }
-  function fit(view, aspect) {
-    const cam = view.camera;
-    cam.aspect = aspect;
-    cam.updateProjectionMatrix();
-    const pts = view.points;
+  // Silueta para encuadrar: por franja de altura y sector angular, el punto más alejado del eje vertical.
+  function silhouette(points) {
+    let y0 = Infinity, y1 = -Infinity;
+    points.forEach((p) => { y0 = Math.min(y0, p.y); y1 = Math.max(y1, p.y); });
+    const YB = 24, AB = 36, best = new Map();
+    points.forEach((p) => {
+      const yb = Math.min(YB - 1, Math.floor(((p.y - y0) / (y1 - y0 || 1)) * YB));
+      const ab = Math.floor(((Math.atan2(p.z, p.x) + Math.PI) / (Math.PI * 2)) * AB) % AB;
+      const key = yb * AB + ab, r = p.x * p.x + p.z * p.z;
+      const cur = best.get(key);
+      if (!cur || r > cur.r) best.set(key, { p, r });
+    });
+    return [...best.values()].map((b) => b.p);
+  }
+  function fitFor(pts, el, aspect, cam) {
     const box = new THREE.Box3().setFromPoints(pts);
     const target = box.getCenter(V());
-    const dir = dirFor(VIEW_AZ, view.el);
+    const dir = dirFor(VIEW_AZ, el);
     const v = V();
     const extents = (d) => {
       cam.position.copy(target).addScaledVector(dir, d);
@@ -1579,7 +1629,7 @@
     let d = 6;
     for (let pass = 0; pass < 3; pass += 1) {
       let lo = 0.5, hi = 40;
-      for (let k = 0; k < 30; k += 1) {
+      for (let k = 0; k < 24; k += 1) {
         d = (lo + hi) / 2;
         const e = extents(d);
         if (e.x0 >= -0.9 && e.x1 <= 0.9 && e.y0 >= -0.86 && e.y1 <= 0.86) hi = d; else lo = d;
@@ -1591,8 +1641,21 @@
       const halfH = d * Math.tan(THREE.MathUtils.degToRad(cam.fov / 2));
       target.addScaledVector(right, ((e.x0 + e.x1) / 2) * halfH * aspect).addScaledVector(up, ((e.y0 + e.y1) / 2) * halfH);
     }
-    view.target = target;
-    view.distance = d;
+    return { target, distance: d };
+  }
+  // Encuadre precalculado para varios ángulos de giro; al rotar se interpola entre ellos.
+  const RING = 12;
+  const TAU = Math.PI * 2;
+  function frameRing(view, aspect) {
+    view.camera.aspect = aspect;
+    view.camera.updateProjectionMatrix();
+    const frames = [];
+    for (let k = 0; k < RING; k += 1) {
+      const a = (k / RING) * TAU, c = Math.cos(a), sn = Math.sin(a);
+      const pts = view.points.map((p) => V(p.x * c + p.z * sn, p.y, -p.x * sn + p.z * c));
+      frames.push(fitFor(pts, view.el, aspect, view.camera));
+    }
+    return frames;
   }
 
   const views = [];
@@ -1614,9 +1677,16 @@
     scene.add(built.group);
     const camera = new THREE.PerspectiveCamera(28, 1.7, 0.05, 40);
     const canvas = card.querySelector("canvas");
-    const view = { card, kind, scene, camera, el: spec.el ?? VIEW_EL, model: built.group, update: built.update, canvas, ctx: canvas.getContext("2d"), hover: 0, hot: false, px: 0, py: 0, tx: 0, ty: 0 };
-    built.update(1.5, camera);
-    view.points = samplePoints(built.group);
+    const view = {
+      card, kind, scene, camera, el: spec.el ?? VIEW_EL, model: built.group, update: built.update, canvas, ctx: canvas.getContext("2d"),
+      hover: 0, hot: false, px: 0, py: 0, tx: 0, ty: 0, clock: 1.5, spin: 0, spinVel: 0,
+      dragging: false, moved: false, lastDrag: -Infinity, visible: true, dirty: true, draws: 0,
+    };
+    const samples = [];
+    (spec.poses || []).forEach((t) => { built.update(t, camera, 1); samples.push(...samplePoints(built.group)); });
+    built.update(1.5, camera, 0);
+    samples.push(...samplePoints(built.group));
+    view.points = silhouette(samples);
     views.push(view);
   }
 
@@ -1651,78 +1721,199 @@
     views.forEach((view) => {
       view.canvas.width = cw;
       view.canvas.height = ch;
-      fit(view, w / h);
+      view.frames = frameRing(view, w / h);
     });
   }
 
-  function draw(view, t) {
-    const targetHover = view.hot ? 1 : 0;
-    view.hover += (targetHover - view.hover) * 0.08;
-    view.tx += (view.px - view.tx) * 0.08;
-    view.ty += (view.py - view.ty) * 0.08;
-    const drift = reduced ? 0 : Math.sin(t * 0.22) * 0.07;
+  const tmpTarget = V();
+  function frameAt(view, angle) {
+    const f = ((((angle % TAU) + TAU) % TAU) / TAU) * RING;
+    const i = Math.floor(f) % RING, j = (i + 1) % RING, w = f - Math.floor(f);
+    const A = view.frames[i], B = view.frames[j];
+    tmpTarget.copy(A.target).lerp(B.target, w);
+    return A.distance + (B.distance - A.distance) * w;
+  }
+
+  function draw(view) {
+    const drift = reduced ? 0 : Math.sin(view.clock * 0.22) * 0.07;
     const dir = dirFor(VIEW_AZ + drift + view.tx * 0.16 * view.hover, view.el + view.ty * 0.07 * view.hover + view.hover * 0.03);
-    view.camera.position.copy(view.target).addScaledVector(dir, view.distance * (1 - view.hover * 0.05));
-    view.camera.lookAt(view.target);
+    view.model.rotation.y = view.spin;
+    const distance = frameAt(view, view.spin);
+    view.camera.position.copy(tmpTarget).addScaledVector(dir, distance);
+    view.camera.lookAt(tmpTarget);
     view.camera.updateMatrixWorld();
-    if (!reduced || !view.drawn) view.update(reduced ? 1.5 : t, view.camera);
+    view.update(reduced ? 1.5 : view.clock, view.camera, view.hover);
     renderer.render(view.scene, view.camera);
     const { ctx, canvas } = view;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(bg, 0, 0);
     ctx.drawImage(glCanvas, 0, 0, canvas.width, canvas.height);
-    view.drawn = true;
+    view.dirty = false;
+    view.draws += 1;
   }
 
+  /* ---------- giro: hover, arrastre con inercia y vuelta al encuadre ---------- */
+  const SPIN = 0.85;
+  const DRAG = 0.011;
+  const MAX_SPIN = 4;
+  function step(view, dt, now) {
+    const ease = (rate) => 1 - Math.exp(-dt * rate);
+    view.hover += ((view.hot ? 1 : 0) - view.hover) * ease(5);
+    view.tx += (view.px - view.tx) * ease(5);
+    view.ty += (view.py - view.ty) * ease(5);
+    if (!reduced) view.clock += dt * (1 + 0.8 * view.hover);
+    if (view.dragging) return;
+    const sinceDrag = now - view.lastDrag;
+    if (reduced) {
+      view.spinVel = 0;
+    } else if (view.hot && sinceDrag > 1200) {
+      view.spinVel += (SPIN - view.spinVel) * ease(1.8);
+    } else if (sinceDrag < 2500) {
+      view.spinVel *= Math.exp(-dt * 1.4);
+    } else {
+      const turns = view.spin / TAU;
+      const back = Math.floor(turns) * TAU, fwd = Math.ceil(turns) * TAU;
+      let home;
+      if (view.spinVel >= 0) home = view.spin - back < 0.9 ? back : fwd;
+      else home = fwd - view.spin < 0.9 ? fwd : back;
+      view.spinVel += (1.6 * (home - view.spin) - 2.5 * view.spinVel) * dt;
+      view.spinVel = Math.max(-SPIN, Math.min(SPIN, view.spinVel));
+      if (Math.abs(home - view.spin) < 0.0005 && Math.abs(view.spinVel) < 0.003) {
+        view.spin = 0;
+        view.spinVel = 0;
+        return;
+      }
+    }
+    view.spin += view.spinVel * dt;
+  }
+  const moving = (view) => view.dragging || Math.abs(view.spinVel) > 0.002 || (!reduced && view.spin !== 0)
+    || Math.abs((view.hot ? 1 : 0) - view.hover) > 0.005 || Math.abs(view.px - view.tx) > 0.002 || Math.abs(view.py - view.ty) > 0.002;
+
+  // Solo se dibujan las tarjetas visibles; la que tiene el mouse o el dedo va primero en cada cuadro,
+  // y en equipos lentos el resto se turna dentro de un presupuesto de tiempo.
+  let running = false, last = 0, cursor = 0;
+  function frame(now) {
+    const dt = Math.min(0.05, Math.max(0, (now - last) / 1000));
+    last = now;
+    const shown = views.filter((view) => view.visible);
+    shown.forEach((view) => step(view, dt, now));
+    const pending = shown.filter((view) => !reduced || view.dirty || moving(view));
+    if (!pending.length) { running = false; return; }
+    const start = performance.now();
+    pending.filter((view) => view.hot || view.dragging).forEach(draw);
+    for (let k = 0; k < views.length; k += 1) {
+      const view = views[cursor];
+      cursor = (cursor + 1) % views.length;
+      if (!pending.includes(view) || view.hot || view.dragging) continue;
+      draw(view);
+      if (performance.now() - start > 12) break;
+    }
+    requestAnimationFrame(frame);
+  }
+  function wake() {
+    if (running) return;
+    running = true;
+    last = performance.now();
+    requestAnimationFrame(frame);
+  }
+  const poke = (view) => { view.dirty = true; wake(); };
+
   views.forEach((view) => {
-    view.card.addEventListener("pointerenter", () => { view.hot = true; });
-    view.card.addEventListener("pointerleave", () => { view.hot = false; view.px = 0; view.py = 0; });
-    view.card.addEventListener("pointermove", (event) => {
-      const r = view.canvas.getBoundingClientRect();
-      view.px = ((event.clientX - r.left) / r.width) * 2 - 1;
-      view.py = ((event.clientY - r.top) / r.height) * 2 - 1;
+    const { card, canvas } = view;
+    const point = (event) => {
+      const r = canvas.getBoundingClientRect();
+      view.px = Math.max(-1, Math.min(1, ((event.clientX - r.left) / r.width) * 2 - 1));
+      view.py = Math.max(-1, Math.min(1, ((event.clientY - r.top) / r.height) * 2 - 1));
+    };
+    card.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "touch") return;
+      view.hot = true;
+      point(event);
+      poke(view);
     });
-    view.card.addEventListener("click", () => {
+    card.addEventListener("pointerleave", () => {
+      view.hot = false;
+      view.px = 0;
+      view.py = 0;
+      poke(view);
+    });
+    card.addEventListener("pointermove", (event) => {
+      if (event.pointerType !== "touch") point(event);
+      if (view.dragging && event.pointerId === view.pointerId) {
+        const dx = event.clientX - view.lastX;
+        const dts = Math.max(0.008, (event.timeStamp - view.lastT) / 1000);
+        view.spin += dx * DRAG;
+        view.spinVel = view.spinVel * 0.5 + ((dx * DRAG) / dts) * 0.5;
+        view.lastX = event.clientX;
+        view.lastT = event.timeStamp;
+        if (Math.abs(event.clientX - view.startX) > 6) view.moved = true;
+      }
+      poke(view);
+    });
+    canvas.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0) return;
+      view.dragging = true;
+      view.moved = false;
+      view.pointerId = event.pointerId;
+      view.startX = view.lastX = event.clientX;
+      view.lastT = event.timeStamp;
+      view.spinVel = 0;
+      canvas.setPointerCapture(event.pointerId);
+      poke(view);
+    });
+    const release = (event) => {
+      if (!view.dragging || event.pointerId !== view.pointerId) return;
+      view.dragging = false;
+      view.lastDrag = performance.now();
+      view.spinVel = reduced ? 0 : Math.max(-MAX_SPIN, Math.min(MAX_SPIN, view.spinVel));
+      poke(view);
+    };
+    canvas.addEventListener("pointerup", release);
+    canvas.addEventListener("pointercancel", release);
+    card.addEventListener("click", () => {
+      if (view.moved) { view.moved = false; return; }
       views.forEach((item) => item.card.classList.toggle("is-active", item === view));
     });
   });
 
   applyTheme(isDark());
   layout();
+  views.forEach(draw);
   new MutationObserver(() => {
     applyTheme(isDark());
     paintBackground();
-    views.forEach((view) => draw(view, performance.now() / 1000));
+    views.forEach(draw);
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(() => { layout(); views.forEach((view) => draw(view, performance.now() / 1000)); }, 150);
+    resizeTimer = setTimeout(() => { layout(); views.forEach(draw); }, 150);
   });
 
-  const section = document.getElementById("verticales");
-  let visible = true;
-  if ("IntersectionObserver" in window && section) {
-    visible = false;
-    new IntersectionObserver((entries) => { visible = entries.some((entry) => entry.isIntersecting); }, { threshold: 0.02 }).observe(section);
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        const view = views.find((item) => item.card === entry.target);
+        if (view) view.visible = entry.isIntersecting;
+      });
+      if (views.some((view) => view.visible)) wake();
+    }, { rootMargin: "80px 0px" });
+    views.forEach((view) => { view.visible = false; io.observe(view.card); });
+  } else {
+    wake();
   }
-  views.forEach((view) => draw(view, 1.5));
-  // Presupuesto por cuadro: en equipos lentos las escenas se turnan en vez de trabar la página.
-  let cursor = 0;
-  function frame(now) {
-    if (visible) {
-      const start = performance.now();
-      for (let k = 0; k < views.length; k += 1) {
-        draw(views[cursor], now / 1000);
-        cursor = (cursor + 1) % views.length;
-        if (performance.now() - start > 12) break;
-      }
-    }
-    requestAnimationFrame(frame);
-  }
-  if (!reduced) requestAnimationFrame(frame);
 
-  window.__JUJUY_VERTICALES__ = { backend: webgpu ? "webgpu" : "webgl", count: views.length, reduced, environment: Boolean(envTexture) };
+  window.__JUJUY_VERTICALES__ = {
+    backend: webgpu ? "webgpu" : "webgl",
+    count: views.length,
+    reduced,
+    environment: Boolean(envTexture),
+    get running() { return running; },
+    inspect: () => views.map((view) => ({
+      kind: view.kind, visible: view.visible, rotationY: view.model.rotation.y, spinVel: view.spinVel,
+      hover: view.hover, clock: view.clock, draws: view.draws,
+    })),
+  };
 })().catch((error) => {
   console.error("No se pudieron iniciar los dioramas 3D de las verticales.", error);
 });

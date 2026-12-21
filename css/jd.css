@@ -200,6 +200,8 @@
 .jd-vertical { display: flex; flex-direction: column; align-items: stretch; gap: 6px; border: 1.5px solid var(--ink); background: var(--paper-raised); color: var(--ink); padding: 0 0 var(--space-3); text-align: left; cursor: pointer; }
 .jd-vertical canvas { width: 100%; height: 188px; display: block; background: linear-gradient(180deg, #fbfbf7, #f6f3ff 55%, #ede8ff); }
 [data-theme="dark"] .jd-vertical canvas { background: linear-gradient(180deg, #1d1530, #171126 55%, #100c1b); }
+.jd-vertical canvas { cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.jd-vertical canvas:active { cursor: grabbing; }
 .jd-vertical strong, .jd-vertical span { padding: 0 var(--space-3); }
 .jd-vertical strong { font: 700 15px/1.2 var(--font-sans); }
 .jd-vertical span { color: var(--ink-muted); font-size: 13px; }
