@@ -217,9 +217,8 @@
 .jd-tren-g { grid-column: 4; grid-row: 3; }
 .jd-tren-h { grid-column: 1 / span 2; grid-row: 4; }
 .jd-tren-i { grid-column: 4; grid-row: 4; }
-.jd-tren-j { grid-column: 2 / span 2; grid-row: 5; }
-.jd-tren-k { grid-column: 1; grid-row: 5 / span 2; }
-.jd-tren-l { grid-column: 2 / span 2; grid-row: 6; }
+.jd-tren-l { grid-column: 1 / span 2; grid-row: 5 / span 2; }
+.jd-tren-j { grid-column: 3; grid-row: 5 / span 2; }
 .jd-tren-m { grid-column: 4; grid-row: 5 / span 2; }
 .jd-tren-extra { display: contents; }
 .jd-tren-extra[hidden] { display: none; }
@@ -241,10 +240,9 @@
   .jd-tren-g { grid-column: 2; grid-row: 5; }
   .jd-tren-i { grid-column: 2; grid-row: 6; }
   .jd-tren-h { grid-column: 1 / span 2; grid-row: 7; }
-  .jd-tren-j { grid-column: 1 / span 2; grid-row: 8; }
-  .jd-tren-k { grid-column: 1 / span 2; grid-row: 9; }
-  .jd-tren-l { grid-column: 1 / span 2; grid-row: 10; }
-  .jd-tren-m { grid-column: 1 / span 2; grid-row: 11; }
+  .jd-tren-m { grid-column: 1; grid-row: 8 / span 2; }
+  .jd-tren-j { grid-column: 2; grid-row: 8; }
+  .jd-tren-l { grid-column: 2; grid-row: 9; }
 }
 .jd-bignum { font-family: var(--font-condensed); font-size: clamp(96px, 14vw, 180px); line-height: .85; margin: var(--space-8) 0 var(--space-2); }
 .jd-faq { border-top: 1.5px solid var(--ink); }
