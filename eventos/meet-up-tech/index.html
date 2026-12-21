@@ -31,7 +31,7 @@
   <script>(function(){var t;try{t=localStorage.getItem('jd-theme');}catch(e){}var d=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);})();</script>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/tokens.css?v=2026-10-17">
-  <link rel="stylesheet" href="../../css/jd.css?v=2026-12-18">
+  <link rel="stylesheet" href="../../css/jd.css?v=20261221d">
 
   <!-- EDIT: la imagen de tarjeta y de portada es assets/eventos/meetup-02.webp.
        Reemplazala si querés usar otra imagen para este evento. -->
@@ -42,7 +42,7 @@
     "@type": "Event",
     "@id": "https://jujuy.dev.ar/eventos/meet-up-tech/#event",
     "name": "Meet Up Tech #2",
-    "description": "Un nuevo encuentro virtual de la comunidad tech de Jujuy, en línea por Google Meet. Entrada gratuita.",
+    "description": "Un nuevo encuentro virtual de la red de IA aplicada de Jujuy, en línea por Google Meet. Entrada gratuita.",
     "image": "https://jujuy.dev.ar/assets/eventos/meetup-02.webp",
     "startDate": "2026-09-29T20:00:00-03:00",
     "endDate": "2026-09-29T21:30:00-03:00",
@@ -72,9 +72,9 @@
   <a class="jd-skip" href="#main">Saltar al contenido</a>
 
   <header class="jd-nav jd-nav--page">
-    <a href="../../" aria-label="jujuy.dev — inicio">
-      <img class="jd-nav__logo jd-logo-light" src="../../assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="137" height="28">
-      <img class="jd-nav__logo jd-logo-dark" src="../../assets/brand/jujuydev-logo-white.webp" alt="jujuy.dev" width="103" height="28">
+    <a class="jd-brand" href="../../" aria-label="jujuy.dev — inicio">
+      <img class="jd-nav__logo" src="../../assets/logo.svg" alt="" width="42" height="29">
+      <span class="jd-brand__text">jujuy<span class="jd-brand__dev">.dev</span></span>
     </a>
     <button class="jd-nav__toggle" type="button" aria-expanded="false" aria-controls="jd-nav-links">Menú</button>
     <nav aria-label="Principal">
@@ -139,15 +139,15 @@
           <a class="jd-btn jd-btn--secondary" href="../../eventos/">Ver todos los eventos</a>
         </div>
       </div>
-      <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="../../assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy"></div>
+      <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="../../assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy" decoding="async"></div>
     </section>
   </main>
 
   <footer class="jd-footer">
     <div class="jd-footer__top">
       <div class="jd-footer__brand">
-        <a href="../../" aria-label="jujuy.dev — inicio"><img src="../../assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="167" height="34"></a>
-        <p class="jd-footer__tagline">Código con altura,<br>desde el norte argentino.</p>
+        <a class="jd-brand jd-brand--footer" href="../../" aria-label="jujuy.dev — inicio"><img src="../../assets/logo.svg" alt="" width="48" height="33"><span class="jd-brand__text">jujuy<span class="jd-brand__dev">.dev</span></span></a>
+        <p class="jd-footer__tagline">Democratizamos la inteligencia artificial<br>en Jujuy.</p>
         <ul class="jd-footer__social">
           <li><a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
           <li><a href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">X ↗</a></li>
@@ -185,7 +185,7 @@
         <div>
           <h2>Legal</h2>
           <ul>
-            <li><a href="../../codigo-de-conducta/">Código de conducta</a></li>
+            <li><a href="../../codigo-de-conducta/">Normas de convivencia</a></li>
             <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
           </ul>
         </div>
@@ -195,6 +195,7 @@
       <span>© <span data-year>2026</span> Jujuy<span class="jd-dev">Dev</span> · Jujuy, Argentina</span>
       <span>Hecho con cariño desde Jujuy</span>
     </div>
+    <figure class="jd-footer__art" aria-hidden="true"><img src="../../assets/footer-paisaje.webp?v=20261221d" alt="" width="1200" height="349" loading="lazy" decoding="async"></figure>
   </footer>
 </div>
 

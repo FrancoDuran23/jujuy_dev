@@ -31,7 +31,7 @@
   <script>(function(){var t;try{t=localStorage.getItem('jd-theme');}catch(e){}var d=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);})();</script>
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../../css/tokens.css?v=2026-10-17">
-  <link rel="stylesheet" href="../../css/jd.css?v=2026-12-18">
+  <link rel="stylesheet" href="../../css/jd.css?v=20261221d">
 
   <!-- Structured data for Google. organizer references the Organization defined on the home page. -->
   <script type="application/ld+json">
@@ -40,7 +40,7 @@
     "@type": "Event",
     "@id": "https://jujuy.dev.ar/eventos/meetup-01-primer-encuentro/#event",
     "name": "Meet Up #1 · Primer Meet Up dev Jujuy",
-    "description": "Primer encuentro de la comunidad tech de Jujuy. Sin charlas técnicas ni nivel mínimo: la idea es conocernos. Gratis, cupos limitados.",
+    "description": "Primer encuentro de la red de IA aplicada de Jujuy. Sin charlas técnicas ni nivel mínimo: la idea es conocernos. Gratis, cupos limitados.",
     "image": "https://jujuy.dev.ar/assets/og.jpg",
     "startDate": "2026-09-03T18:00:00-03:00",
     "endDate": "2026-09-03T19:30:00-03:00",
@@ -74,9 +74,9 @@
   <a class="jd-skip" href="#main">Saltar al contenido</a>
 
   <header class="jd-nav jd-nav--page">
-    <a href="../../" aria-label="jujuy.dev — inicio">
-      <img class="jd-nav__logo jd-logo-light" src="../../assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="137" height="28">
-      <img class="jd-nav__logo jd-logo-dark" src="../../assets/brand/jujuydev-logo-white.webp" alt="jujuy.dev" width="103" height="28">
+    <a class="jd-brand" href="../../" aria-label="jujuy.dev — inicio">
+      <img class="jd-nav__logo" src="../../assets/logo.svg" alt="" width="42" height="29">
+      <span class="jd-brand__text">jujuy<span class="jd-brand__dev">.dev</span></span>
     </a>
     <button class="jd-nav__toggle" type="button" aria-expanded="false" aria-controls="jd-nav-links">Menú</button>
     <nav aria-label="Principal">
@@ -106,7 +106,7 @@
       </div>
       <span class="jd-cue jd-muted">Ya pasó · Jueves 3 de septiembre</span>
       <h1 class="jd-display jd-display--xl">Primer<br>Meet Up <span class="jd-hl">dev Jujuy</span></h1>
-      <p class="jd-lead">El Meet Up #1, el primer encuentro de JujuyDev, la comunidad tech de San Salvador de Jujuy, Argentina.</p>
+      <p class="jd-lead">El Meet Up #1, el primer encuentro de JujuyDev, la red de IA aplicada de San Salvador de Jujuy, Argentina.</p>
     </section>
 
     <section class="jd-section jd-section--sunk">
@@ -123,7 +123,7 @@
           </article>
           <article class="jd-detail__col">
             <hr class="jd-rule"><h2 class="jd-display jd-display--m">Cómo fue</h2>
-            <p>Un salón a pleno: 51 personas de toda la escena tech de Jujuy —programadores, diseñadores, gente de producto— se juntaron a conocerse cara a cara, muchos por primera vez.</p><p>Hubo ronda de presentaciones, charla suelta hasta tarde y algo para picar. Así arranca esto.</p>
+            <p>Un salón a pleno: 51 personas de toda la escena tech de Jujuy —empresas, profesionales y equipos de Jujuy— se juntaron a conocerse cara a cara, muchos por primera vez.</p><p>Hubo ronda de presentaciones, charla suelta hasta tarde y algo para picar. Así arranca esto.</p>
           </article>
         </div>
         <figure class="jd-tile jd-flyer jd-flyer--wide"><img src="../../assets/eventos/meetup-01-grupo.webp" alt="Foto grupal de las 51 personas que participaron del Meet Up #1 de JujuyDev en Fundación CIDEJ" width="1600" height="1200"></figure>
@@ -136,7 +136,7 @@
         <a class="jd-btn jd-btn--link" href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Más fotos en Instagram →</a>
       </div>
       <div class="jd-photos jd-photos--one">
-        <figure class="jd-tile"><img src="../../assets/eventos/meetup-01-charla.webp" alt="Charla informal durante el Meet Up #1 de JujuyDev, con los asistentes sentados en ronda" width="1600" height="1200" loading="lazy"></figure>
+        <figure class="jd-tile"><img src="../../assets/eventos/meetup-01-charla.webp" alt="Charla informal durante el Meet Up #1 de JujuyDev, con los asistentes sentados en ronda" width="1600" height="1200" loading="lazy" decoding="async"></figure>
       </div>
     </section>
 
@@ -150,15 +150,15 @@
           <a class="jd-btn jd-btn--secondary" href="../../eventos/">Ver todos los eventos</a>
         </div>
       </div>
-      <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="../../assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy"></div>
+      <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="../../assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy" decoding="async"></div>
     </section>
   </main>
 
   <footer class="jd-footer">
     <div class="jd-footer__top">
       <div class="jd-footer__brand">
-        <a href="../../" aria-label="jujuy.dev — inicio"><img src="../../assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="167" height="34"></a>
-        <p class="jd-footer__tagline">Código con altura,<br>desde el norte argentino.</p>
+        <a class="jd-brand jd-brand--footer" href="../../" aria-label="jujuy.dev — inicio"><img src="../../assets/logo.svg" alt="" width="48" height="33"><span class="jd-brand__text">jujuy<span class="jd-brand__dev">.dev</span></span></a>
+        <p class="jd-footer__tagline">Democratizamos la inteligencia artificial<br>en Jujuy.</p>
         <ul class="jd-footer__social">
           <li><a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
           <li><a href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">X ↗</a></li>
@@ -196,7 +196,7 @@
         <div>
           <h2>Legal</h2>
           <ul>
-            <li><a href="../../codigo-de-conducta/">Código de conducta</a></li>
+            <li><a href="../../codigo-de-conducta/">Normas de convivencia</a></li>
             <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
           </ul>
         </div>
@@ -206,6 +206,7 @@
       <span>© <span data-year>2026</span> Jujuy<span class="jd-dev">Dev</span> · Jujuy, Argentina</span>
       <span>Hecho con cariño desde Jujuy</span>
     </div>
+    <figure class="jd-footer__art" aria-hidden="true"><img src="../../assets/footer-paisaje.webp?v=20261221d" alt="" width="1200" height="349" loading="lazy" decoding="async"></figure>
   </footer>
 </div>
 
