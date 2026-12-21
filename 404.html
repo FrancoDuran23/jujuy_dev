@@ -3,35 +3,142 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Página no encontrada · jujuy.dev</title>
-  <meta name="description" content="Esta página no existe en jujuy.dev.ar. Volvé al inicio o mirá eventos y preguntas.">
+  <title>Página no encontrada · JujuyDev</title>
+  <meta name="description" content="Esta página no existe en jujuy.dev.ar. Volvé al inicio o mirá eventos, comunidad y preguntas frecuentes de JujuyDev.">
+  <meta name="theme-color" content="#fbfbf7">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#14134D">
-  <link rel="icon" href="/assets/brand/logo-mark-on-dark.png" type="image/png">
-  <script type="module" src="/src/main.js"></script>
+
+  <link rel="icon" href="/assets/brand/jujuydev-isotipo.png" type="image/png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=2026-10-12b">
+  <link rel="stylesheet" href="/css/tokens.css?v=2026-10-17">
+  <link rel="stylesheet" href="/css/jd.css?v=2026-12-21">
+  <link rel="stylesheet" href="/css/pages.css?v=2026-10-18">
+  <script>document.documentElement.classList.add('js');</script>
 </head>
-<body class="page">
-  <a class="skip" href="#main">Saltar al contenido</a>
-  <header class="nav">
-    <div class="nav__bar">
-      <a class="brand" href="/" aria-label="jujuy.dev — inicio">
-        <img src="/assets/brand/logo-mark-on-dark.png" alt="" width="42" height="29">
-        <span>jujuy.dev</span>
-      </a>
-      <button class="nav__toggle" type="button" aria-expanded="false">Menú</button>
-      <nav aria-label="Principal">
-        <ul class="nav__links">
-          <li><a href="/eventos/">Eventos</a></li>
-          <li><a href="/faq/">Preguntas</a></li>
-        </ul>
-      </nav>
-      <a class="btn btn--primary" href="/">Inicio</a>
-    </div>
+<body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
+
+  <header class="jd-nav">
+    <a href="/" aria-label="jujuy.dev — inicio">
+      <img class="jd-nav__logo" src="/assets/brand/logo-mark-on-dark.png" alt="jujuy.dev" width="137" height="28">
+    </a>
+    <button class="jd-nav__toggle" type="button" aria-expanded="false" aria-controls="jd-nav-links">Menú</button>
+    <nav aria-label="Principal">
+      <ul class="jd-nav__links" id="jd-nav-links">
+        <li><a href="/eventos/">Eventos</a></li>
+        <li><a href="/comunidad/">Comunidad</a></li>
+        <li><a href="/proyectos/">Proyectos</a></li>
+        <li><a href="/oportunidades/">Oportunidades</a></li>
+        <li><a href="/recursos/">Recursos</a></li>
+        <li><a href="#equipo">Equipo</a></li>
+        <li><a href="/faq/">Preguntas</a></li>
+      </ul>
+    </nav>
+    <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Unite</a>
   </header>
-  <main id="main" class="wrap section">
-    <h1>Esta página no existe</h1>
-    <p class="lead">El link estaba mal o la página se movió. Probá alguno de estos caminos.</p>
-    <p><a href="/">Inicio</a> · <a href="/eventos/">Eventos</a> · <a href="/faq/">Preguntas</a></p>
+
+  <main id="main">
+    <header class="page-hero page-hero-center container">
+      <p class="eyebrow mono">error(404);</p>
+      <h1>Esta página no existe</h1>
+      <p class="lead">Se ve que el link estaba mal o la página se movió. Probá alguno de estos caminos.</p>
+    </header>
+
+    <section class="section">
+      <div class="container">
+        <div class="grid grid-3">
+          <a class="card reveal" href="/">
+            <h3>Inicio</h3>
+            <p>El hub tech de Jujuy: qué hacemos, comunidad, colaboradores y staff.</p>
+          </a>
+          <a class="card reveal" href="/eventos/">
+            <h3>Eventos</h3>
+            <p>Próximos meetups y cómo fue el primer encuentro de la comunidad.</p>
+          </a>
+          <a class="card reveal" href="/faq/">
+            <h3>Preguntas frecuentes</h3>
+            <p>Qué es JujuyDev, cuánto cuesta participar y cómo sumarte.</p>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="jd-footer">
+    <div class="jd-footer__top">
+      <div class="jd-footer__brand">
+        <a href="/" aria-label="jujuy.dev — inicio"><img src="/assets/brand/logo-mark-on-dark.png" alt="jujuy.dev" width="167" height="34"></a>
+        <p class="jd-footer__tagline">Democratizamos la inteligencia artificial<br>en Jujuy.</p>
+        <ul class="jd-footer__social">
+          <li><a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
+          <li><a href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">X ↗</a></li>
+          <li><a href="https://github.com/FrancoDuran23/jujuy_dev" target="_blank" rel="noopener">GitHub ↗</a></li>
+          <li><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">WhatsApp ↗</a></li>
+        </ul>
+      </div>
+      <nav class="jd-footer__cols" aria-label="Pie de página">
+        <div>
+          <h2>Comunidad</h2>
+          <ul>
+            <li><a href="/eventos/">Eventos</a></li>
+            <li><a href="/comunidad/">Comunidad</a></li>
+            <li><a href="/#equipo">Equipo</a></li>
+            <li><a href="/faq/">Preguntas</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Recursos</h2>
+          <ul>
+            <li><a href="/proyectos/">Proyectos</a></li>
+            <li><a href="/oportunidades/">Oportunidades</a></li>
+            <li><a href="/recursos/">Recursos</a></li>
+            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Cómo contribuir</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Contacto</h2>
+          <ul>
+            <li><a href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a></li>
+            <li><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Grupo de WhatsApp</a></li>
+            <li><a href="mailto:jujuydev@gmail.com?subject=Quiero%20ser%20colaborador%20de%20JujuyDev">Ser colaborador</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Legal</h2>
+          <ul>
+            <li><a href="/codigo-de-conducta/">Normas de convivencia</a></li>
+            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <div class="jd-footer__bar">
+      <span>© <span data-year>2026</span> Jujuy<span class="jd-dev">Dev</span> · Jujuy, Argentina</span>
+      <span>Hecho con cariño desde Jujuy</span>
+    </div>
+  </footer>
+
+  <script src="/assets/jd-nav.js?v=2026-10-17c" defer></script>
+  <script>
+    (function () {
+      var revealed = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        revealed.forEach(function (el) { io.observe(el); });
+      } else {
+        revealed.forEach(function (el) { el.classList.add('in'); });
+      }
+    })();
+  </script>
 </body>
 </html>
