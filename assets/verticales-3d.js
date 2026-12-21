@@ -342,6 +342,7 @@
   const M = {
     plinth: std({ color: 0x1b1a2b, roughness: 0.38, metalness: 0.4, roughnessMap: T.grain }),
     trim: std({ color: 0x000000, emissive: 0x8a4cf0, emissiveIntensity: 2.4 }),
+    lip: std({ color: 0x2b1e3f, roughness: 0.32, metalness: 0.45 }),
     steel: std({ color: 0xd7dce3, metalness: 0.92, roughness: 0.3, roughnessMap: T.brushed }),
     darkSteel: std({ color: 0x2a2f37, metalness: 0.85, roughness: 0.36, roughnessMap: T.brushed }),
     titanium: std({ color: 0x3a3f48, metalness: 0.9, roughness: 0.28, roughnessMap: T.brushed }),
@@ -357,9 +358,21 @@
     yellow: std({ color: 0xf2b705, roughness: 0.42, metalness: 0.35 }),
     wood: std({ color: 0xbf9156, roughness: 0.7, roughnessMap: T.grain }),
   };
-  const glowMat = (color, opacity = 1) => new THREE.MeshBasicMaterial({
+  // Sobre fondo claro los brillos aditivos se pierden: en el tema claro se mezclan normal y con un tono más saturado.
+  const themed = [];
+  const themedMat = (material, light, dark) => { themed.push({ material, light, dark }); return material; };
+  function applyTheme(isDark) {
+    themed.forEach(({ material, light, dark }) => {
+      Object.entries(isDark ? dark : light).forEach(([key, value]) => {
+        if (material[key] && material[key].isColor) material[key].setHex(value);
+        else material[key] = value;
+      });
+      material.needsUpdate = true;
+    });
+  }
+  const glowMat = (color, opacity = 1, lightColor = color, lightOpacity = opacity) => themedMat(new THREE.MeshBasicMaterial({
     color, map: T.glow, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false,
-  });
+  }), { color: lightColor, opacity: lightOpacity, blending: THREE.NormalBlending }, { color, opacity, blending: THREE.AdditiveBlending });
 
   /* ---------- geometrías ---------- */
   function roundedRect(w, h, r) {
@@ -452,11 +465,16 @@
   function pedestal(group) {
     const base = mesh(flatSlab(2.5, 2.5, 0.2, 0.16, 0.03), M.plinth, 0, -0.2, 0, false);
     const trim = mesh(flatSlab(2.53, 2.53, 0.012, 0.17, 0.004), M.trim, 0, -0.17, 0, false);
-    group.add(base, trim);
+    const lipShape = roundedRect(2.5, 2.5, 0.16);
+    lipShape.holes.push(roundedRect(2.37, 2.37, 0.1));
+    const lipGeo = new THREE.ExtrudeGeometry(lipShape, { depth: 0.018, bevelEnabled: true, bevelThickness: 0.004, bevelSize: 0.004, bevelSegments: 2, curveSegments: 10 });
+    lipGeo.rotateX(-Math.PI / 2);
+    const lip = mesh(lipGeo, M.lip, 0, 0, 0, false);
+    group.add(base, trim, lip);
   }
   // Instancias que miran siempre a la cámara (partículas y destellos).
-  function billboards(count, color, opacity = 1) {
-    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), glowMat(color, opacity), count);
+  function billboards(count, color, opacity = 1, lightColor = color, lightOpacity = opacity) {
+    const im = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), glowMat(color, opacity, lightColor, lightOpacity), count);
     im.frustumCulled = false;
     return im;
   }
@@ -573,7 +591,7 @@
     const glow = new THREE.PointLight(0x7ff0ff, 0.9, 1.0, 2);
     glow.position.set(-0.62, 0.2, 0.82);
     g.add(glow);
-    const halo = mesh(new THREE.PlaneGeometry(0.75, 0.75), glowMat(0x6fe6f5, 0.45), -0.62, 0.012, 0.82, false);
+    const halo = mesh(new THREE.PlaneGeometry(0.75, 0.75), glowMat(0x6fe6f5, 0.45, 0x5fd8ea, 0.5), -0.62, 0.012, 0.82, false);
     halo.rotation.x = -Math.PI / 2;
     g.add(halo);
     return { group: g, update() {} };
@@ -917,7 +935,16 @@
     inner.position.set(P.x, 0.45, P.z);
     g.add(inner);
 
-    const cardMat = phys({ color: 0xffffff, roughness: 0.12, transparent: true, opacity: 0.62, clearcoat: 1, emissive: 0xd9ccff, emissiveIntensity: 0.12, depthWrite: false });
+    const cardMat = themedMat(
+      phys({ color: 0xffffff, roughness: 0.12, transparent: true, opacity: 0.62, clearcoat: 1, emissive: 0xd9ccff, emissiveIntensity: 0.12, depthWrite: false }),
+      { color: 0xe4dbff, opacity: 0.92, emissiveIntensity: 0.04 },
+      { color: 0xffffff, opacity: 0.62, emissiveIntensity: 0.12 },
+    );
+    const lineMat = themedMat(
+      std({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.6 }),
+      { color: 0x5d5383, emissiveIntensity: 0 },
+      { color: 0xffffff, emissiveIntensity: 0.6 },
+    );
     const cards3d = [];
     [[-0.78, 0.98, -0.46], [0.48, 1.08, -0.5], [0.82, 0.86, 0.3], [-0.6, 1.12, 0.3], [0.06, 1.24, 0.04]].forEach(([x, y, z], i) => {
       const card = new THREE.Group();
@@ -925,7 +952,7 @@
       const accent = [M.violetLed, M.cyanLed][i % 2];
       card.add(mesh(new THREE.CylinderGeometry(0.026, 0.026, 0.006, 20), accent, -0.09, 0.035, 0.008, false).rotateX(Math.PI / 2));
       [0.045, 0.012, -0.03, -0.06].forEach((yy, k) => {
-        card.add(mesh(rbox(k < 2 ? 0.12 : 0.22, 0.012, 0.004, 0.002, 0.004), k === 0 ? accent : std({ color: 0xffffff, emissive: 0xffffff, emissiveIntensity: 0.6 }), k < 2 ? 0.03 : -0.0, yy, 0.008, false));
+        card.add(mesh(rbox(k < 2 ? 0.12 : 0.22, 0.012, 0.004, 0.002, 0.004), k === 0 ? accent : lineMat, k < 2 ? 0.03 : -0.0, yy, 0.008, false));
       });
       card.position.set(x, y, z);
       card.rotation.set(-0.18, 0.62, 0);
@@ -944,7 +971,7 @@
       g.add(mesh(new THREE.TubeGeometry(curve, 60, 0.0055, 8), std({ color: 0x000000, emissive: 0x8f72ff, emissiveIntensity: 1.2, transparent: true, opacity: 0.75 }), 0, 0, 0, false));
       arcs.push(curve);
     });
-    const pulses = billboards(arcs.length * 3, 0xff9a3a);
+    const pulses = billboards(arcs.length * 3, 0xff9a3a, 1, 0xf2701c, 0.95);
     g.add(pulses);
     const tmp = new THREE.Vector3();
     return {
@@ -1165,14 +1192,14 @@
     const ecgCurve = new THREE.CatmullRomCurve3(ecgPts);
     const tubular = 640, radial = 8;
     const ecgGeo = new THREE.TubeGeometry(ecgCurve, tubular, 0.011, radial);
-    g.add(mesh(ecgGeo, std({ color: 0x000000, emissive: 0x2ad4d8, emissiveIntensity: 1.6 }), 0, 0, 0, false));
+    g.add(mesh(ecgGeo, themedMat(std({ color: 0x000000, emissive: 0x2ad4d8, emissiveIntensity: 1.6 }), { emissive: 0x0f9fb4, emissiveIntensity: 1.25 }, { emissive: 0x2ad4d8, emissiveIntensity: 1.6 }), 0, 0, 0, false));
     const comet = new THREE.Mesh(new THREE.TubeGeometry(ecgCurve, tubular, 0.017, radial), std({ color: 0x000000, emissive: 0xff7a6b, emissiveIntensity: 4 }));
     g.add(comet);
-    const head = billboards(2, 0xff9a8a);
+    const head = billboards(2, 0xff9a8a, 1, 0xff5a46, 0.95);
     g.add(head);
 
     const pCount = 120;
-    const particles = billboards(pCount, 0x7fefff, 0.8);
+    const particles = billboards(pCount, 0x7fefff, 0.8, 0x23b3c6, 0.7);
     const pData = [];
     for (let i = 0; i < pCount; i += 1) pData.push({ x: range(-1.05, 1.05), y: range(0.1, 1.6), z: range(-1.0, 1.0), s: range(0.012, 0.03), v: range(0.02, 0.06) });
     g.add(particles);
@@ -1375,13 +1402,18 @@
     g.add(beams(tubes, 0.014, M.steel, 12));
 
     const sunPos = V(-0.92, 1.25, -0.8);
-    g.add(mesh(new THREE.SphereGeometry(0.11, 32, 24), new THREE.MeshBasicMaterial({ color: 0xfff0c8, toneMapped: false }), sunPos.x, sunPos.y, sunPos.z, false));
-    const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: T.glow, color: 0xffc46b, transparent: true, opacity: 0.85, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }));
+    const sunMat = themedMat(new THREE.MeshBasicMaterial({ color: 0xfff0c8, toneMapped: false }), { color: 0xffb13d }, { color: 0xfff0c8 });
+    g.add(mesh(new THREE.SphereGeometry(0.11, 32, 24), sunMat, sunPos.x, sunPos.y, sunPos.z, false));
+    const haloMat = (opacity, lightOpacity) => themedMat(
+      new THREE.SpriteMaterial({ map: T.glow, color: 0xffc46b, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending, toneMapped: false }),
+      { color: 0xffa634, opacity: lightOpacity, blending: THREE.NormalBlending },
+      { color: 0xffc46b, opacity, blending: THREE.AdditiveBlending },
+    );
+    const halo = new THREE.Sprite(haloMat(0.85, 0.62));
     halo.position.copy(sunPos);
     halo.scale.setScalar(0.62);
-    const halo2 = halo.clone();
-    halo2.material = halo.material.clone();
-    halo2.material.opacity = 0.3;
+    const halo2 = new THREE.Sprite(haloMat(0.3, 0.2));
+    halo2.position.copy(sunPos);
     halo2.scale.setScalar(1.25);
     g.add(halo, halo2);
 
@@ -1406,7 +1438,7 @@
     });
     rows.forEach((z) => flows.push(new THREE.CatmullRomCurve3([sunPos.clone(), V(-0.5, 0.75, (sunPos.z + z) / 2), V(-0.28, hE(-0.28, z) + 0.2, z)])));
     const per = 16;
-    const sparks = billboards(flows.length * per, 0xffc65a);
+    const sparks = billboards(flows.length * per, 0xffc65a, 1, 0xf0a01e, 0.95);
     g.add(sparks);
     const tmp = V();
     return {
@@ -1589,6 +1621,23 @@
   }
 
   let bg = null;
+  const root = document.documentElement;
+  const isDark = () => root.getAttribute("data-theme") === "dark";
+  function paintBackground() {
+    const cw = bg.width, ch = bg.height;
+    const b = bg.getContext("2d");
+    const dark = isDark();
+    b.clearRect(0, 0, cw, ch);
+    const lg = b.createLinearGradient(0, 0, 0, ch);
+    lg.addColorStop(0, dark ? "#1d1530" : "#fbfbf7");
+    lg.addColorStop(0.55, dark ? "#171126" : "#f6f3ff");
+    lg.addColorStop(1, dark ? "#100c1b" : "#ede8ff");
+    b.fillStyle = lg; b.fillRect(0, 0, cw, ch);
+    const rg = b.createRadialGradient(cw * 0.5, ch * 0.5, 0, cw * 0.5, ch * 0.5, cw * 0.55);
+    rg.addColorStop(0, dark ? "rgba(150,100,255,0.22)" : "rgba(170,130,255,0.16)");
+    rg.addColorStop(1, "rgba(170,130,255,0)");
+    b.fillStyle = rg; b.fillRect(0, 0, cw, ch);
+  }
   function layout() {
     const ref = views[0].canvas;
     const w = Math.max(160, ref.clientWidth || 300);
@@ -1598,15 +1647,7 @@
     const cw = Math.round(w * DPR), ch = Math.round(h * DPR);
     bg = document.createElement("canvas");
     bg.width = cw; bg.height = ch;
-    const b = bg.getContext("2d");
-    const lg = b.createLinearGradient(0, 0, 0, ch);
-    lg.addColorStop(0, "#1a1838");
-    lg.addColorStop(1, "#101024");
-    b.fillStyle = lg; b.fillRect(0, 0, cw, ch);
-    const rg = b.createRadialGradient(cw * 0.5, ch * 0.52, 0, cw * 0.5, ch * 0.52, cw * 0.55);
-    rg.addColorStop(0, "rgba(140,90,255,0.24)");
-    rg.addColorStop(1, "rgba(140,90,255,0)");
-    b.fillStyle = rg; b.fillRect(0, 0, cw, ch);
+    paintBackground();
     views.forEach((view) => {
       view.canvas.width = cw;
       view.canvas.height = ch;
@@ -1646,7 +1687,13 @@
     });
   });
 
+  applyTheme(isDark());
   layout();
+  new MutationObserver(() => {
+    applyTheme(isDark());
+    paintBackground();
+    views.forEach((view) => draw(view, performance.now() / 1000));
+  }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
   let resizeTimer;
   window.addEventListener("resize", () => {
     clearTimeout(resizeTimer);
