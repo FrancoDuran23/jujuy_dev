@@ -1659,6 +1659,9 @@
   }
 
   const views = [];
+  // Sombra de contacto bajo cada pedestal: en modo día el fondo es claro y el negro pleno
+  // se ve como una mancha oscura dura, sobre todo bajo los pisos oscuros (Industria y Salud).
+  const contactShadows = [];
   for (const card of cards) {
     const kind = card.getAttribute("data-vertical");
     const spec = builders[kind];
@@ -1670,6 +1673,7 @@
     }
     lightRig(scene, spec);
     const contact = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.8), new THREE.MeshBasicMaterial({ map: T.shadow, transparent: true, depthWrite: false }));
+    contactShadows.push(contact.material);
     contact.rotation.x = -Math.PI / 2;
     contact.position.y = -0.205;
     scene.add(contact);
@@ -1876,11 +1880,17 @@
     });
   });
 
+  function paintContactShadows() {
+    const opacity = isDark() ? 1 : 0.42;
+    contactShadows.forEach((m) => { m.opacity = opacity; });
+  }
   applyTheme(isDark());
+  paintContactShadows();
   layout();
   views.forEach(draw);
   new MutationObserver(() => {
     applyTheme(isDark());
+    paintContactShadows();
     paintBackground();
     views.forEach(draw);
   }).observe(root, { attributes: true, attributeFilter: ["data-theme"] });
