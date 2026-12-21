@@ -1,0 +1,13 @@
+{
+  "name": "jujuy-dev",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sitio oficial de jujuy.dev: IA de frontera, automatizaciones y agentes para la economía real de Jujuy.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "license": "MIT"
+}

@@ -1,5 +1,7 @@
 # local tooling
 .atl/
+node_modules/
+dist/
 
 # OS noise
 .DS_Store

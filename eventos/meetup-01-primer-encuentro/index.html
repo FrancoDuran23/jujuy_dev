@@ -24,14 +24,9 @@
   <meta name="twitter:description" content="El primer meetup de JujuyDev, el 3 de septiembre de 2026 en Fundación CIDEJ, San Salvador de Jujuy.">
   <meta name="twitter:image" content="https://jujuy.dev.ar/assets/og.jpg">
 
-  <link rel="icon" href="../../assets/brand/jujuydev-isotipo.png" type="image/png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="..//assets/brand/jujuydev-isotipo.png" type="image/png">
   <!-- Theme follows the system, like the home; force it with localStorage.setItem('jd-theme', 'dark' | 'light'). -->
   <script>(function(){var t;try{t=localStorage.getItem('jd-theme');}catch(e){}var d=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);})();</script>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../../css/tokens.css?v=2026-10-17">
-  <link rel="stylesheet" href="../../css/jd.css?v=2026-12-18">
 
   <!-- Structured data for Google. organizer references the Organization defined on the home page. -->
   <script type="application/ld+json">
@@ -40,7 +35,7 @@
     "@type": "Event",
     "@id": "https://jujuy.dev.ar/eventos/meetup-01-primer-encuentro/#event",
     "name": "Meet Up #1 · Primer Meet Up dev Jujuy",
-    "description": "Primer encuentro de la comunidad tech de Jujuy. Sin charlas técnicas ni nivel mínimo: la idea es conocernos. Gratis, cupos limitados.",
+    "description": "Primer encuentro de la red de IA aplicada de Jujuy. Sin charlas técnicas ni nivel mínimo: la idea es conocernos. Gratis, cupos limitados.",
     "image": "https://jujuy.dev.ar/assets/og.jpg",
     "startDate": "2026-09-03T18:00:00-03:00",
     "endDate": "2026-09-03T19:30:00-03:00",
@@ -68,32 +63,32 @@
     }
   }
   </script>
+  <link rel="icon" href="/assets/brand/logo-mark-on-dark.png" type="image/png">
+  <script type="module" src="/src/main.js"></script>
 </head>
-<body>
+<body class="page">
 <div class="jd">
   <a class="jd-skip" href="#main">Saltar al contenido</a>
 
-  <header class="jd-nav jd-nav--page">
-    <a href="../../" aria-label="jujuy.dev — inicio">
-      <img class="jd-nav__logo jd-logo-light" src="../../assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="137" height="28">
-      <img class="jd-nav__logo jd-logo-dark" src="../../assets/brand/jujuydev-logo-white.webp" alt="jujuy.dev" width="103" height="28">
-    </a>
-    <button class="jd-nav__toggle" type="button" aria-expanded="false" aria-controls="jd-nav-links">Menú</button>
-    <nav aria-label="Principal">
-      <ul class="jd-nav__links" id="jd-nav-links">
-        <li><a href="../../eventos/" aria-current="page">Eventos</a></li>
-        <li><a href="../../comunidad/">Comunidad</a></li>
-        <li><a href="../../proyectos/">Proyectos</a></li>
-        <li><a href="../../oportunidades/">Oportunidades</a></li>
-        <li><a href="../../recursos/">Recursos</a></li>
-        <li><a href="../../#equipo">Equipo</a></li>
-        <li><a href="../../faq/">Preguntas</a></li>
-      </ul>
-    </nav>
-    <div class="jd-nav__actions">
-      <!-- Theme switch: the label names the theme you switch to. Saved in localStorage («jd-theme»). -->
-      <button class="jd-theme" type="button" data-jd-theme-toggle>Día</button>
-      <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Unite</a>
+    <header class="nav">
+    <div class="nav__bar">
+      <a class="brand" href="/" aria-label="jujuy.dev — inicio">
+        <img src="/assets/brand/logo-mark-on-dark.png" alt="" width="42" height="29">
+        <span>jujuy.dev</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
+      <nav aria-label="Principal">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="/#verticales">Verticales</a></li>
+          <li><a href="/#tren-solar">Tren Solar</a></li>
+          <li><a href="/eventos/">Eventos</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/oportunidades/">Oportunidades</a></li>
+          <li><a href="/recursos/">Recursos</a></li>
+          <li><a href="/#equipo">Equipo</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Sumate</a>
     </div>
   </header>
 
@@ -106,7 +101,7 @@
       </div>
       <span class="jd-cue jd-muted">Ya pasó · Jueves 3 de septiembre</span>
       <h1 class="jd-display jd-display--xl">Primer<br>Meet Up <span class="jd-hl">dev Jujuy</span></h1>
-      <p class="jd-lead">El Meet Up #1, el primer encuentro de JujuyDev, la comunidad tech de San Salvador de Jujuy, Argentina.</p>
+      <p class="jd-lead">El Meet Up #1, el primer encuentro de JujuyDev, la red de IA aplicada de San Salvador de Jujuy, Argentina.</p>
     </section>
 
     <section class="jd-section jd-section--sunk">
@@ -123,10 +118,10 @@
           </article>
           <article class="jd-detail__col">
             <hr class="jd-rule"><h2 class="jd-display jd-display--m">Cómo fue</h2>
-            <p>Un salón a pleno: 51 personas de toda la escena tech de Jujuy —programadores, diseñadores, gente de producto— se juntaron a conocerse cara a cara, muchos por primera vez.</p><p>Hubo ronda de presentaciones, charla suelta hasta tarde y algo para picar. Así arranca esto.</p>
+            <p>Un salón a pleno: 51 personas de toda la escena tech de Jujuy —empresas, profesionales y equipos de Jujuy— se juntaron a conocerse cara a cara, muchos por primera vez.</p><p>Hubo ronda de presentaciones, charla suelta hasta tarde y algo para picar. Así arranca esto.</p>
           </article>
         </div>
-        <figure class="jd-tile jd-flyer jd-flyer--wide"><img src="../../assets/eventos/meetup-01-grupo.webp" alt="Foto grupal de las 51 personas que participaron del Meet Up #1 de JujuyDev en Fundación CIDEJ" width="1600" height="1200"></figure>
+        <figure class="jd-tile jd-flyer jd-flyer--wide"><img src="..//assets/eventos/meetup-01-grupo.webp" alt="Foto grupal de las 51 personas que participaron del Meet Up #1 de JujuyDev en Fundación CIDEJ" width="1600" height="1200"></figure>
       </div>
     </section>
 
@@ -136,7 +131,7 @@
         <a class="jd-btn jd-btn--link" href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Más fotos en Instagram →</a>
       </div>
       <div class="jd-photos jd-photos--one">
-        <figure class="jd-tile"><img src="../../assets/eventos/meetup-01-charla.webp" alt="Charla informal durante el Meet Up #1 de JujuyDev, con los asistentes sentados en ronda" width="1600" height="1200" loading="lazy"></figure>
+        <figure class="jd-tile"><img src="..//assets/eventos/meetup-01-charla.webp" alt="Charla informal durante el Meet Up #1 de JujuyDev, con los asistentes sentados en ronda" width="1600" height="1200" loading="lazy"></figure>
       </div>
     </section>
 
@@ -146,69 +141,64 @@
         <h2 class="jd-display jd-display--xl">No te pierdas<br>el próximo</h2>
         <p>Anunciamos cada encuentro primero en el grupo de WhatsApp y en <a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">@jujuy.dev</a>.</p>
         <div class="jd-cta__actions">
-          <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Unite a la comunidad</a>
+          <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Sumate</a>
           <a class="jd-btn jd-btn--secondary" href="../../eventos/">Ver todos los eventos</a>
         </div>
       </div>
-      <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="../../assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy"></div>
+      <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="..//assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy"></div>
     </section>
   </main>
 
-  <footer class="jd-footer">
-    <div class="jd-footer__top">
-      <div class="jd-footer__brand">
-        <a href="../../" aria-label="jujuy.dev — inicio"><img src="../../assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="167" height="34"></a>
-        <p class="jd-footer__tagline">Código con altura,<br>desde el norte argentino.</p>
-        <ul class="jd-footer__social">
-          <li><a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
-          <li><a href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">X ↗</a></li>
-          <li><a href="https://github.com/FrancoDuran23/jujuy_dev" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">WhatsApp ↗</a></li>
-        </ul>
+    <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="jujuy.dev — inicio">
+          <img src="/assets/brand/logo-mark-on-dark.png" alt="" width="42" height="29">
+          <span>jujuy.dev</span>
+        </a>
+        <p class="muted">IA de frontera, automatizaciones y agentes para la economía real de Jujuy.</p>
       </div>
-      <nav class="jd-footer__cols" aria-label="Pie de página">
+      <nav class="footer__cols" aria-label="Pie de página">
         <div>
-          <h2>Comunidad</h2>
+          <h2>Red</h2>
           <ul>
-            <li><a href="../../eventos/">Eventos</a></li>
-            <li><a href="../../comunidad/">Comunidad</a></li>
-            <li><a href="../../#equipo">Equipo</a></li>
-            <li><a href="../../faq/">Preguntas</a></li>
+            <li><a href="/eventos/">Eventos</a></li>
+            <li><a href="/comunidad/">Canales</a></li>
+            <li><a href="/#equipo">Equipo</a></li>
+            <li><a href="/faq/">Preguntas</a></li>
           </ul>
         </div>
         <div>
-          <h2>Recursos</h2>
+          <h2>Trabajo</h2>
           <ul>
-            <li><a href="../../proyectos/">Proyectos</a></li>
-            <li><a href="../../oportunidades/">Oportunidades</a></li>
-            <li><a href="../../recursos/">Recursos</a></li>
-            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Cómo contribuir</a></li>
+            <li><a href="/proyectos/">Proyectos</a></li>
+            <li><a href="/oportunidades/">Oportunidades</a></li>
+            <li><a href="/recursos/">Recursos</a></li>
           </ul>
         </div>
         <div>
           <h2>Contacto</h2>
           <ul>
             <li><a href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a></li>
-            <li><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Grupo de WhatsApp</a></li>
-            <li><a href="mailto:jujuydev@gmail.com?subject=Quiero%20ser%20colaborador%20de%20JujuyDev">Ser colaborador</a></li>
+            <li><a href="https://luma.com/jujuydev">Luma</a></li>
           </ul>
         </div>
         <div>
           <h2>Legal</h2>
           <ul>
-            <li><a href="../../codigo-de-conducta/">Código de conducta</a></li>
-            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
+            <li><a href="/codigo-de-conducta/">Normas de convivencia</a></li>
+            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE">Licencia MIT</a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <div class="jd-footer__bar">
-      <span>© <span data-year>2026</span> Jujuy<span class="jd-dev">Dev</span> · Jujuy, Argentina</span>
-      <span>Hecho con cariño desde Jujuy</span>
+    <div class="wrap footer__bar">
+      <span>© <span data-year>2026</span> jujuy.dev · Jujuy, Argentina</span>
+      <span>Hecho en Jujuy</span>
     </div>
   </footer>
 </div>
 
-  <script src="../../assets/jd-nav.js?v=2026-10-17c" defer></script>
+  
 </body>
 </html>

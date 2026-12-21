@@ -3,32 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>JujuyDev · Comunidad de programadores y tecnología en Jujuy</title>
-  <meta name="description" content="JujuyDev es la comunidad de programadores, desarrolladores y emprendedores tech de Jujuy. Meetups, talleres y eventos gratuitos en San Salvador de Jujuy. Sumate.">
-  <meta name="theme-color" content="#fbfbf7" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0e0d14" media="(prefers-color-scheme: dark)">
+  <title>jujuy.dev · IA de frontera para la economía real de Jujuy</title>
+  <meta name="description" content="jujuy.dev acerca IA de frontera, automatizaciones y agentes a empresas, profesionales, industrias y personas de Jujuy, para mejorar la productividad y hacer crecer la economía real.">
+  <meta name="theme-color" content="#14134D">
   <link rel="canonical" href="https://jujuy.dev.ar/">
-
-  <!-- Social preview (WhatsApp, LinkedIn, X). The image is a 1200x630 JPEG because not every network renders WebP previews. -->
   <meta property="og:type" content="website">
   <meta property="og:locale" content="es_AR">
-  <meta property="og:site_name" content="JujuyDev">
-  <meta property="og:title" content="JujuyDev · Comunidad tech de Jujuy">
-  <meta property="og:description" content="Conectamos programadores, diseñadores y emprendedores de Jujuy. Meetups, talleres y eventos gratuitos.">
+  <meta property="og:site_name" content="jujuy.dev">
+  <meta property="og:title" content="jujuy.dev · IA de frontera para la economía real de Jujuy">
+  <meta property="og:description" content="Democratizamos la IA de frontera en Jujuy: automatizaciones y agentes aplicados a la economía real.">
   <meta property="og:url" content="https://jujuy.dev.ar/">
   <meta property="og:image" content="https://jujuy.dev.ar/assets/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Ilustración de la Quebrada de Humahuaca con una llama, una notebook y el texto comunidad, colaborar, construir, innovar">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@JujuyDevAr">
-  <meta name="twitter:title" content="JujuyDev · Comunidad tech de Jujuy">
-  <meta name="twitter:description" content="Conectamos programadores, diseñadores y emprendedores de Jujuy. Meetups, talleres y eventos gratuitos.">
+  <meta name="twitter:title" content="jujuy.dev · IA de frontera para Jujuy">
+  <meta name="twitter:description" content="Ser arquitectos del futuro, no víctimas de él.">
   <meta name="twitter:image" content="https://jujuy.dev.ar/assets/og.jpg">
-
-  <!-- Structured data for Google. The Organization here is the canonical #org referenced
-       by @id from the event pages and the FAQ page. Event schema itself lives on each
-       event's own page (see /eventos/*/), not here. -->
+  <link rel="icon" href="/assets/brand/logo-mark-on-dark.png" type="image/png">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -36,32 +29,19 @@
       {
         "@type": "Organization",
         "@id": "https://jujuy.dev.ar/#org",
-        "name": "JujuyDev",
-        "alternateName": ["jujuy.dev", "Comunidad de desarrolladores de Jujuy"],
+        "name": "jujuy.dev",
+        "alternateName": ["JujuyDev", "jujuy.dev"],
         "url": "https://jujuy.dev.ar/",
-        "logo": "https://jujuy.dev.ar/assets/logo.svg",
+        "logo": "https://jujuy.dev.ar/assets/brand/logo-mark-on-dark.png",
         "email": "jujuydev@gmail.com",
-        "description": "Comunidad de programadores, desarrolladores y emprendedores tech de Jujuy, Argentina.",
+        "description": "IA de frontera, automatizaciones y agentes aplicados a la economía real de Jujuy.",
         "foundingDate": "2026-09-02",
         "areaServed": { "@type": "AdministrativeArea", "name": "Jujuy, Argentina" },
-        "location": {
-          "@type": "Place",
-          "name": "Fundación CIDEJ",
-          "address": {
-            "@type": "PostalAddress",
-            "streetAddress": "Av. 19 de Abril 437",
-            "addressLocality": "San Salvador de Jujuy",
-            "addressRegion": "Jujuy",
-            "postalCode": "4600",
-            "addressCountry": "AR"
-          }
-        },
         "sameAs": [
           "https://www.instagram.com/jujuy.dev/",
           "https://x.com/JujuyDevAr",
           "https://github.com/FrancoDuran23/jujuy_dev",
           "https://luma.com/jujuydev",
-          "https://luma.com/g134i1ef",
           "https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq"
         ],
         "founder": { "@type": "Person", "name": "Franco Duran", "url": "https://www.linkedin.com/in/francoduran23/" }
@@ -69,419 +49,356 @@
       {
         "@type": "WebSite",
         "url": "https://jujuy.dev.ar/",
-        "name": "JujuyDev",
+        "name": "jujuy.dev",
         "inLanguage": "es-AR",
         "publisher": { "@id": "https://jujuy.dev.ar/#org" }
       }
     ]
   }
   </script>
-
-  <link rel="icon" href="assets/brand/jujuydev-isotipo.png" type="image/png">
-  <!-- Theme follows the system; force it with localStorage.setItem('jd-theme', 'dark' | 'light'). Runs before paint so there is no flash. -->
-  <script>(function(){var t;try{t=localStorage.getItem('jd-theme');}catch(e){}var d=t||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.setAttribute('data-theme',d);})();</script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Montserrat:wght@400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/brand/jujuydev-llama-hd.webp" type="image/webp">
-  <!-- Bump the version whenever the CSS changes, so browsers do not keep a stale copy. -->
-  <link rel="stylesheet" href="css/tokens.css?v=2026-10-17">
-  <link rel="stylesheet" href="css/jd.css?v=2026-12-18">
+  <script type="module" src="/src/main.js"></script>
 </head>
 <body>
-<div class="jd">
-  <a class="jd-skip" href="#somos">Saltar al contenido</a>
+  <a class="skip" href="#contenido">Saltar al contenido</a>
 
-  <header class="jd-nav">
-    <a href="./" aria-label="jujuy.dev — inicio">
-      <img class="jd-nav__logo jd-logo-light" src="assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="137" height="28">
-      <img class="jd-nav__logo jd-logo-dark" src="assets/brand/jujuydev-logo-white.webp" alt="jujuy.dev" width="103" height="28">
-    </a>
-    <button class="jd-nav__toggle" type="button" aria-expanded="false" aria-controls="jd-nav-links">Menú</button>
-    <nav aria-label="Principal">
-      <ul class="jd-nav__links" id="jd-nav-links">
-        <li><a href="#eventos">Eventos</a></li>
-        <li><a href="#comunidad">Comunidad</a></li>
-        <li><a href="proyectos/">Proyectos</a></li>
-        <li><a href="oportunidades/">Oportunidades</a></li>
-        <li><a href="recursos/">Recursos</a></li>
-        <li><a href="#equipo">Equipo</a></li>
-        <li><a href="#faq">Preguntas</a></li>
-      </ul>
-    </nav>
-    <div class="jd-nav__actions">
-      <!-- Theme switch: the label names the theme you switch to. Saved in localStorage («jd-theme»). -->
-      <button class="jd-theme" type="button" data-jd-theme-toggle>Día</button>
-      <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Unite</a>
+  <header class="nav">
+    <div class="nav__bar">
+      <a class="brand" href="/" aria-label="jujuy.dev — inicio">
+        <img src="/assets/brand/logo-mark-on-dark.png" alt="" width="42" height="29">
+        <span>jujuy.dev</span>
+      </a>
+      <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menú</button>
+      <nav aria-label="Principal">
+        <ul class="nav__links" id="nav-links">
+          <li><a href="#verticales">Verticales</a></li>
+          <li><a href="#tren-solar">Tren Solar</a></li>
+          <li><a href="#eventos">Eventos</a></li>
+          <li><a href="/proyectos/">Proyectos</a></li>
+          <li><a href="/oportunidades/">Oportunidades</a></li>
+          <li><a href="/recursos/">Recursos</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Sumate</a>
     </div>
   </header>
 
-  <main>
-  <section class="jd-hero" aria-label="Presentación">
-    <div class="jd-mosaic" aria-hidden="true" data-jd-mosaic></div>
-
-    <div class="jd-hero__stage" aria-hidden="true">
-      <div class="jd-orb"></div>
-      <img class="jd-hero__mascot" src="assets/brand/jujuydev-llama-hd.webp" alt="" fetchpriority="high">
-    </div>
-
-    <div class="jd-hero__copy">
-      <div class="jd-hero__left">
-        <div class="jd-tags">
-          <span class="jd-tag"><b>Jujuy<span class="jd-dev">Dev</span></b>&nbsp;comunidad</span>
-          <span class="jd-tag jd-tag--solid">Jujuy, Argentina</span>
+  <main id="contenido">
+    <section class="hero" aria-label="Presentación">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="hero__copy">
+        <h1>IA de frontera para la economía real de Jujuy</h1>
+        <p class="hero__lead">Acercamos automatizaciones y agentes a empresas, profesionales, industrias y personas de toda la provincia, para mejorar la productividad y hacer crecer lo que Jujuy produce.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#verticales">Ver el ciclo por verticales</a>
+          <a class="btn btn--ghost" href="#eventos">Próximos encuentros</a>
         </div>
-        <h1 class="jd-display">Código<br>con <span class="jd-hl">altura</span></h1>
+        <p class="hero__phrase">Ser arquitectos del futuro, no víctimas de él.</p>
       </div>
-      <div class="jd-hero__right">
-        <p class="jd-lead">Meetups, workshops y hackatones para +800 devs, diseñadores y curiosos del norte argentino.</p>
-        <div class="jd-hero__actions">
-          <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Unite a la comunidad</a>
-          <a class="jd-btn jd-btn--secondary" href="#eventos">Ver eventos</a>
+    </section>
+
+    <section class="section" id="somos">
+      <div class="wrap split">
+        <div data-reveal>
+          <h2>Democratizar la IA en Jujuy</h2>
+          <p class="lead">La IA de frontera ya está cambiando cómo se produce, se vende y se atiende. En Jujuy ese acceso tiene que llegar a quienes mueven la economía real, no quedar en unos pocos.</p>
+          <p>Compartimos experiencia, casos reales en producción y criterio aplicado a negocio. El objetivo es concreto: más productividad en minería, comercio, turismo, agro, industria, salud, construcción y energía.</p>
+          <dl class="facts">
+            <div><dt>personas en la red</dt><dd>+800</dd></div>
+            <div><dt>eventos realizados</dt><dd>+12</dd></div>
+            <div><dt>sponsors</dt><dd>10</dd></div>
+            <div><dt>encuentros abiertos</dt><dd>100%</dd></div>
+          </dl>
         </div>
-        <a class="jd-cue jd-muted" href="#somos" style="text-decoration:none">Deslizá ↓</a>
+        <figure class="photo photo--tall" data-reveal>
+          <img src="/assets/fotos/grok-ucasal-01.webp" alt="Encuentro Grok Bot Meetup en UCASAL Jujuy, con el público en el aula" width="1280" height="720">
+        </figure>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- EDIT: numbers of the community. Update them as they change. -->
-  <section class="jd-section" id="somos">
-    <div class="jd-about">
-      <div class="jd-about__copy">
-        <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Hecho en<br><span class="jd-hl">Jujuy</span></h2></div>
-        <p class="jd-lead">Entusiastas de la tecnología, desde el norte.</p>
-        <p>La IA va a cambiar el mundo tal como lo conocemos, y ese cambio ya empezó.</p>
-        <p>Creemos que la tecnología de frontera tiene que estar al alcance de todos en el NOA, no solo de unos pocos.</p>
-        <p>Por eso queremos abordar estos temas desde acá, democratizando el uso de la IA en las distintas verticales de la región, para impulsar el desarrollo tecnológico del norte argentino.</p>
-        <p>Enterate de todo por <a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">WhatsApp</a>, <a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram</a> y <a href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">X</a>.</p>
-        <dl class="jd-stats">
-          <div><dt>personas en la comunidad</dt><dd>+800</dd></div>
-          <div><dt>eventos realizados</dt><dd>+12</dd></div>
-          <div><dt>sponsors que nos apoyan</dt><dd>10</dd></div>
-          <div><dt>gratis y open source</dt><dd>100%</dd></div>
-        </dl>
-      </div>
-      <figure class="jd-about__art" style="margin:0"><img src="assets/fotos/evento-grupal-cerros.webp" alt="Foto grupal de la comunidad con los cerros de fondo" loading="lazy"></figure>
-    </div>
-
-    <div class="jd-pillars">
-      <div class="jd-pillar"><span class="jd-tag">Presencial</span><h3>Meetups</h3><p>Charlas cortas, networking y gente nueva. Ya van +12 eventos realizados.</p></div>
-      <div class="jd-pillar"><span class="jd-tag">Manos a la obra</span><h3>Workshops</h3><p>IA, desarrollo web, mobile y cloud. Traé tu compu y salí con algo funcionando.</p></div>
-      <div class="jd-pillar"><span class="jd-tag jd-tag--solid">En equipo</span><h3>Hackatones</h3><p>Equipos mixtos y problemas reales.</p></div>
-    </div>
-  </section>
-
-  <section class="jd-section jd-section--sunk" id="eventos">
-    <div class="jd-section__head">
-      <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Eventos</h2></div>
-      <a class="jd-btn jd-btn--link" href="eventos/">Ver todos →</a>
-    </div>
-
-    <!-- Upcoming events come from the public Luma calendar (assets/calendario.js). -->
-    <span class="jd-cue jd-subhead">Lo que viene</span>
-    <div class="jd-upcoming">
-      <div class="jd-stack" data-upcoming-list data-jd></div>
-      <p class="upcoming-empty jd-upcoming__empty" hidden>Cuando publiquemos un encuentro, aparece acá. Mientras tanto, mirá el <a href="https://luma.com/jujuydev" target="_blank" rel="noopener">calendario en Luma →</a></p>
-      <!-- Latest past events from the same Luma calendar ("past" in the JSON); shown only when there are some. -->
-      <div data-past-block hidden style="margin-top: var(--space-6)">
-        <span class="jd-cue jd-subhead">Últimos encuentros</span>
-        <div class="jd-stack" data-past-list data-jd></div>
-      </div>
-    </div>
-
-    <div class="jd-stack jd-stack--after">
-      <div class="jd-event jd-event--ghost">
-        <div>
-          <h3>¿Tenés una idea para el que sigue?</h3>
-          <p>Charlas, talleres, hackatones o una juntada para tomar algo. Si querés organizar o dar una charla, contanos.</p>
+    <section class="section" id="verticales">
+      <div class="wrap">
+        <div data-reveal>
+          <h2>Un ciclo de IA y automatización por verticales</h2>
+          <p class="lead">Llevamos IA de frontera y automatizaciones a las industrias productivas de Jujuy. Cada vertical reúne a quienes deciden y a quienes implementan, con casos reales en producción. El gobierno participa como parte del ecosistema, junto a universidades, empresas y cámaras.</p>
         </div>
-        <a class="jd-btn jd-btn--secondary" href="mailto:jujuydev@gmail.com?subject=Propuesta%20de%20evento%20para%20JujuyDev">Proponer un evento</a>
-      </div>
-    </div>
-  </section>
+        <div class="verticals" data-reveal>
+          <span>Minería</span>
+          <span>Comercio</span>
+          <span>Turismo</span>
+          <span>Agro</span>
+          <span>Industria</span>
+          <span>Salud</span>
+          <span>Construcción</span>
+          <span>Energía</span>
+        </div>
 
-  <section class="jd-section">
-    <div class="jd-section__head">
-      <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Algunos<br><span class="jd-hl">eventos</span></h2></div>
-      <a class="jd-btn jd-btn--link" href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">@jujuy.dev en Instagram →</a>
-    </div>
-    <div class="jd-gallery">
-      <figure class="jd-tile jd-gallery__big"><img src="assets/fotos/evento-grupal-superteam.webp" alt="Foto grupal de la comunidad con Superteam ARG" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-charla-auditorio.webp" alt="Charla en el auditorio, con el público sentado" style="object-position:40% 50%" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-mentoria-laptop.webp" alt="Mentoría frente a una laptop durante la hackatón" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-mate-y-codigo.webp" alt="Mate, termo y código en una mesa de trabajo" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-pizza.webp" alt="Pizzas compartidas al cierre de un meetup" loading="lazy"></figure>
-      <figure class="jd-tile jd-gallery__wide"><img src="assets/fotos/evento-selfie-auditorio.webp" alt="Selfie con todo el auditorio lleno" style="object-position:50% 40%" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-hackaton-mural.webp" alt="Equipos trabajando frente al mural del espacio" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-pitch-llama.webp" alt="Equipo presentando su proyecto en Solana, con la llama de peluche" style="object-position:55% 70%" loading="lazy"></figure>
-      <figure class="jd-tile jd-gallery__wide"><img src="assets/fotos/evento-meetup-codigo-altura.webp" alt="Sala de un meetup con la pantalla Código con altura y gente trabajando en notebooks" style="object-position:50% 42%" width="1600" height="900" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-meetup-llama-mascota.webp" alt="Meetup en MINTA, con la mascota llama de jujuy.dev y gente con notebooks" style="object-position:50% 44%" width="1536" height="1024" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-meetup-presentacion.webp" alt="Presentación con micrófono en un meetup de la comunidad, con el público sentado" style="object-position:62% 40%" width="1600" height="1200" loading="lazy"></figure>
-      <figure class="jd-tile jd-gallery__big"><img src="assets/fotos/evento-meetup-minta-grupo.webp" alt="Grupo trabajando en MINTA durante un meetup, con la pantalla No procrastinar y alguien de pie" style="object-position:50% 45%" width="1600" height="1067" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-meetup-fila-laptops.webp" alt="Fila de personas con notebooks en un meetup, de noche" style="object-position:42% 38%" width="1600" height="1067" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-meetup-dos-mujeres.webp" alt="Dos personas mirando una notebook en un meetup, con una medialuna en la mesa" style="object-position:64% 42%" width="1600" height="1067" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-meetup-mesa-try.webp" alt="Mesa colaborativa en un meetup, frente al vidrio Do or do not. There is no try." style="object-position:48% 36%" width="1600" height="1067" loading="lazy"></figure>
-      <figure class="jd-tile"><img src="assets/fotos/evento-meetup-microfono.webp" alt="Charla con micrófono en un meetup de la comunidad" style="object-position:50% 36%" width="1600" height="1067" loading="lazy"></figure>
-    </div>
-  </section>
-
-  <section class="jd-section jd-section--sunk" id="comunidad" style="padding-bottom:var(--space-8)">
-    <div class="jd-train-head">
-      <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Subite al<br><span class="jd-hl">Tren Solar</span></h2></div>
-      <div class="jd-train-head__side">
-        <p class="jd-members__count">+800</p>
-        <p class="jd-lead">Cada persona que se suma viaja en una ventanita del Tren Solar de la Quebrada.</p>
-        <a class="jd-btn jd-btn--primary" href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/CONTRIBUTING.md#sumarte-como-contribuidor-a-la-página" target="_blank" rel="noopener">Sumate con GitHub</a>
-        <p class="jd-members__note">Mandá un PR con tu foto y tu usuario de GitHub, y te subimos al tren.</p>
-      </div>
-    </div>
-  </section>
-  <!-- EDIT: Tren Solar passengers, one line per person (newest last). Photo in assets/people/:
-       square WebP, 168x168, under 10 KB. Kept inline so it also works when opening the file directly. -->
-  <script type="application/json" id="jd-tren-miembros">
-  { "miembros": [
-      { "login": "raulfunes", "avatar": "assets/people/raul-funes.webp" },
-      { "login": "mgf409", "avatar": "assets/people/maximiliano-farfan.webp" },
-      { "login": "ignaMartin22", "avatar": "assets/people/ignacio-martin.webp" },
-      { "login": "DanielPalermoo", "avatar": "assets/people/daniel-palermo.webp" },
-      { "login": "andres777c", "avatar": "assets/people/andres-chaile.webp" },
-      { "login": "maxiloayza1", "avatar": "assets/people/maxi-loayza.webp" },
-      { "login": "FrancoDuran23", "avatar": "assets/people/franco-duran.webp" }
-  ] }
-  </script>
-  <div class="jd-train" data-jd-train-root data-src="#jd-tren-miembros" role="img" aria-label="El Tren Solar de la Quebrada cruzando los cerros con las personas de JujuyDev en las ventanas">
-    <div data-jd-hills></div>
-    <div class="jd-train__ground"></div>
-    <div class="jd-train__rail"></div>
-    <div class="jd-train__move" data-jd-train></div>
-  </div>
-
-  <section class="jd-section">
-    <div class="jd-section__head">
-      <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Elegí tu<br><span class="jd-hl">canal</span></h2></div>
-      <a class="jd-btn jd-btn--link" href="comunidad/">Ver la página de comunidad →</a>
-    </div>
-    <!-- EDIT: one link per open channel. -->
-    <div class="jd-channels">
-      <a class="jd-channel" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">
-        <h3>WhatsApp</h3>
-        <p>El grupo principal. Avisos de eventos, preguntas y oportunidades.</p>
-        <span class="jd-cue">Entrar al grupo →</span>
-      </a>
-      <a class="jd-channel" href="https://github.com/FrancoDuran23/jujuy_dev" target="_blank" rel="noopener">
-        <h3>GitHub</h3>
-        <p>Este sitio es open source. Tu primer PR puede ser sumar un evento o tu logo.</p>
-        <span class="jd-cue">Ver el repo →</span>
-      </a>
-      <a class="jd-channel" href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">
-        <h3>Instagram</h3>
-        <p>Fotos, eventos y los momentos de la comunidad.</p>
-        <span class="jd-cue">@jujuy.dev →</span>
-      </a>
-      <a class="jd-channel" href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">
-        <h3>X</h3>
-        <p>Novedades, hilos y lo que está pasando en la comunidad.</p>
-        <span class="jd-cue">@JujuyDevAr →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="jd-section jd-section--sunk" id="colaboradores">
-    <div class="jd-section__head">
-      <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Los que<br><span class="jd-hl">empujan</span></h2></div>
-      <p class="jd-team__intro">Empresas, universidades y comunidades que apoyan el ecosistema tech de Jujuy.</p>
-    </div>
-    <!-- EDIT: two rows. Sponsors on top, comunidades below. Copy a cell into the right set.
-         Logos go in assets/logos/, ideally SVG or WebP under 50 KB. -->
-    <div class="jd-logo-rows">
-      <div>
-        <span class="jd-cue jd-subhead">Sponsors</span>
-        <div class="jd-logos">
-          <div class="jd-logos__track">
-            <div class="jd-logos__set">
-              <a class="jd-logo jd-logo--mark" href="https://www.labitconf.com/" target="_blank" rel="noopener"><img src="assets/logos/labitconf.webp" alt="" width="256" height="199" loading="lazy"><span>LABITconf</span></a>
-              <a class="jd-logo jd-logo--wide" href="https://celo.org/" target="_blank" rel="noopener"><img src="assets/logos/celo.svg" alt="Celo" width="221" height="50" loading="lazy"></a>
-              <a class="jd-logo" href="https://www.ripio.com/" target="_blank" rel="noopener"><img src="assets/logos/ripio.svg" alt="Ripio" width="268" height="128" loading="lazy"></a>
-              <a class="jd-logo jd-logo--wide" href="https://nerdearla.com/" target="_blank" rel="noopener"><img src="assets/logos/nerdearla.webp" alt="Nerdearla" width="720" height="121" loading="lazy"></a>
-              <div class="jd-logo jd-logo--mark"><img src="assets/logos/cidej.webp" alt="" width="40" height="40" loading="lazy"><span>Fundación CIDEJ</span></div>
-              <a class="jd-logo" href="https://www.sansalvadordejujuy.gob.ar/" target="_blank" rel="noopener"><img src="assets/logos/municipalidad-ssj.webp" alt="Municipalidad de San Salvador de Jujuy" width="300" height="76" loading="lazy"></a>
-              <a class="jd-logo" href="https://jujuy.gob.ar/" target="_blank" rel="noopener"><img src="assets/logos/gobierno-jujuy.webp" alt="Gobierno de Jujuy" width="720" height="391" loading="lazy"></a>
-              <a class="jd-logo jd-logo--wide" href="https://www.spacex.com/" target="_blank" rel="noopener"><img src="assets/logos/spacex.svg" alt="SpaceX" width="400" height="50" loading="lazy"></a>
-              <a class="jd-logo jd-logo--wide" href="https://www.ucasal.edu.ar/" target="_blank" rel="noopener"><img src="assets/logos/ucasal-jujuy.webp" alt="UCASAL · Sede Jujuy" width="664" height="109" loading="lazy"></a>
-              <a class="jd-logo jd-logo--lockup" href="https://www.unju.edu.ar/" target="_blank" rel="noopener"><img src="assets/logos/unju.webp" alt="Universidad Nacional de Jujuy" width="321" height="170" loading="lazy"></a>
-            </div>
+        <div class="feature" data-reveal>
+          <div>
+            <h3>1ª vertical · Minería</h3>
+            <p class="lead">21 de enero de 2027 · San Salvador de Jujuy</p>
+            <p>La primera mesa del ciclo pone el foco en la minería jujeña: productividad, operación y casos que ya están en producción. El encuentro tiene dos capas, para que la conversación de gestión y la de implementación avancen juntas.</p>
+            <p>Para aliados y sponsors, invertir en este ecosistema agranda el mercado local: más clientes, más usuarios y más economía real en Jujuy.</p>
+            <p><a class="btn btn--primary" href="https://luma.com/jujuydev" target="_blank" rel="noopener">Seguir el calendario en Luma</a></p>
+          </div>
+          <div class="layers">
+            <article>
+              <h3>Gestión y dirección</h3>
+              <p>Para quienes deciden: dónde la IA de frontera y la automatización mejoran productividad, con casos reales en producción y criterio de negocio.</p>
+            </article>
+            <article>
+              <h3>Técnica e implementación</h3>
+              <p>Para quienes construyen: agentes, flujos y automatizaciones que se pueden poner a trabajar en la operación, con el mismo foco en resultados reales.</p>
+            </article>
           </div>
         </div>
       </div>
-      <div>
-        <span class="jd-cue jd-subhead">Comunidades</span>
-        <div class="jd-logos jd-logos--back">
-          <div class="jd-logos__track">
-            <div class="jd-logos__set">
-              <a class="jd-logo jd-logo--mark" href="https://salta.dev" target="_blank" rel="noopener"><img src="assets/logos/saltadev.webp" alt="" width="40" height="40" loading="lazy"><span>SaltaDev</span></a>
-              <a class="jd-logo jd-logo--mark" href="https://cuyoconnect.com/" target="_blank" rel="noopener"><img src="assets/logos/cuyoconnect.webp" alt="" width="40" height="40" loading="lazy"><span>CuyoConnect</span></a>
-              <a class="jd-logo jd-logo--mark" href="https://crecimiento.build/" target="_blank" rel="noopener"><img src="assets/logos/crecimientoar.webp" alt="" width="40" height="40" loading="lazy"><span>CrecimientoAR</span></a>
-              <a class="jd-logo jd-logo--wide" href="https://superteam.ar/" target="_blank" rel="noopener"><img src="assets/logos/superteam-argentina.svg" alt="Superteam Argentina" width="1000" height="170" loading="lazy"></a>
-              <a class="jd-logo" href="https://formosa.dev.ar/" target="_blank" rel="noopener"><img src="assets/logos/formosa-dev.webp" alt="Formosa.dev" width="480" height="480" loading="lazy"></a>
-              <a class="jd-logo" href="https://mardelplata.dev.ar/" target="_blank" rel="noopener"><img src="assets/logos/mardelplata-dev.webp" alt="Mar del Plata Dev" width="480" height="480" loading="lazy"></a>
-              <a class="jd-logo jd-logo--mark" href="https://novasurecosistema.com/" target="_blank" rel="noopener"><img src="assets/logos/novasur.webp" alt="" width="256" height="256" loading="lazy"><span>NovaSür</span></a>
-              <a class="jd-logo jd-logo--lockup" href="https://corrientes.dev.ar/" target="_blank" rel="noopener"><img src="assets/logos/corrientes-dev.webp" alt="Corrientes Dev" width="415" height="520" loading="lazy"></a>
-              <a class="jd-logo" href="https://www.argentinaspace.com/" target="_blank" rel="noopener"><img src="assets/logos/argentina-space.webp" alt="Argentina Space" width="720" height="195" loading="lazy"></a>
-            </div>
+    </section>
+
+    <section class="section" id="tren-solar">
+      <div class="wrap">
+        <div data-reveal>
+          <h2>La primera hackatón en un tren de Latinoamérica</h2>
+          <p class="lead">A bordo del Tren Solar de la Quebrada, equipos de Jujuy trabajaron sobre problemas reales mientras el tren cruzaba la Quebrada. Fue el gran hito de esta red: construir en movimiento, en el territorio.</p>
+        </div>
+        <div class="train" data-reveal>
+          <figure class="photo photo--hero">
+            <img src="/assets/fotos/tren-solar-01.webp" alt="El Tren Solar de la Quebrada detenido, visto de frente" width="1400" height="1750">
+          </figure>
+          <div class="train__side">
+            <figure class="photo photo--cabin">
+              <img src="/assets/fotos/tren-solar-02.webp" alt="Participantes trabajando con notebooks dentro del Tren Solar" width="1080" height="1350">
+            </figure>
+            <figure class="photo photo--group">
+              <img src="/assets/fotos/tren-solar-03.webp" alt="Foto grupal de la hackatón del Tren Solar, con los cerros de fondo" width="1800" height="1012">
+            </figure>
           </div>
         </div>
       </div>
-    </div>
-    <div class="jd-collab">
-      <div>
-        <h3>¿Querés ser colaborador?</h3>
-        <p>Si tu empresa, universidad o comunidad quiere sumarse, hablemos.</p>
+    </section>
+
+    <section class="section" id="fotos">
+      <div class="wrap">
+        <div data-reveal>
+          <h2>Encuentros reales en Jujuy</h2>
+          <p class="lead">Fotos de los encuentros: el Grok Bot Meetup en UCASAL y otras jornadas de trabajo en la provincia.</p>
+        </div>
+        <div class="gallery" data-reveal>
+          <figure class="photo"><img src="/assets/fotos/grok-ucasal-02.webp" alt="Público del Grok Bot Meetup UCASAL siguiendo la presentación" width="1280" height="720"></figure>
+          <figure class="photo"><img src="/assets/fotos/grok-ucasal-03.webp" alt="Presentación en el aula de UCASAL Jujuy durante el meetup" width="720" height="1280"></figure>
+          <figure class="photo"><img src="/assets/fotos/evento-grupal-superteam.webp" alt="Foto grupal de un encuentro con Superteam" loading="lazy"></figure>
+          <figure class="photo"><img src="/assets/fotos/evento-charla-auditorio.webp" alt="Charla en auditorio, con el público sentado" loading="lazy"></figure>
+          <figure class="photo"><img src="/assets/fotos/evento-meetup-minta-grupo.webp" alt="Grupo trabajando durante un meetup en MINTA" loading="lazy"></figure>
+        </div>
       </div>
-      <a class="jd-btn jd-btn--primary" href="mailto:jujuydev@gmail.com?subject=Quiero%20ser%20colaborador%20de%20JujuyDev">Quiero sumarme</a>
-    </div>
-  </section>
+    </section>
 
-  <section class="jd-section" id="faq">
-    <div class="jd-section__head"><div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Preguntas</h2></div></div>
-    <div class="jd-faq">
-      <details open><summary>¿Tengo que saber programar para venir?</summary><p>No. Los meetups no piden nivel mínimo ni conocimientos previos: vienen personas que recién empiezan, gente de diseño, de producto y de otras carreras.</p></details>
-      <details><summary>¿Cuánto cuesta participar?</summary><p>Nada. Los meetups no tienen costo de entrada y el grupo de WhatsApp y los canales de la comunidad tampoco piden pago.</p></details>
-      <details><summary>¿Cómo propongo una charla o un evento?</summary><p>Escribinos a <a href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a> con tu idea de charla, taller o evento. Te respondemos para coordinar fecha, lugar y formato. Buscamos voces nuevas.</p></details>
-      <details><summary>¿Cómo puedo colaborar con la comunidad?</summary><p>Sumá un pull request al <a href="https://github.com/FrancoDuran23/jujuy_dev" target="_blank" rel="noopener">repositorio en GitHub</a>, ayudá a organizar eventos o a moderar el grupo de WhatsApp.</p></details>
-    </div>
-    <a class="jd-btn jd-btn--link jd-faq-more" href="faq/">Todas las preguntas →</a>
-  </section>
-
-  <section class="jd-cta" id="contacto">
-    <div class="jd-cta__copy">
-      <span class="jd-cue">Comunidad abierta</span>
-      <h2 class="jd-display jd-display--xl">Sumate a<br>la comunidad</h2>
-      <p>¿Tenés una idea, querés dar una charla o sumar a tu empresa? Escribinos a <a href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a>.</p>
-      <div class="jd-cta__actions">
-        <a class="jd-btn jd-btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Unite a la comunidad</a>
-        <a class="jd-btn jd-btn--secondary" href="mailto:jujuydev@gmail.com?subject=Hola%20JujuyDev">Mandar un mail</a>
+    <section class="section" id="eventos">
+      <div class="wrap">
+        <div data-reveal>
+          <h2>Eventos</h2>
+          <p class="lead">Los próximos encuentros salen del calendario público de Luma. Cuando no hay fecha publicada, el aviso llega primero por WhatsApp.</p>
+          <p><a href="/eventos/">Ver todos los eventos →</a> · <a href="https://luma.com/jujuydev" target="_blank" rel="noopener">Calendario en Luma →</a></p>
+        </div>
+        <div class="events">
+          <div class="jd-stack" data-upcoming-list data-jd></div>
+          <p class="upcoming-empty" hidden>Cuando publiquemos un encuentro, aparece acá. Mientras tanto, mirá el <a href="https://luma.com/jujuydev" target="_blank" rel="noopener">calendario en Luma →</a></p>
+          <div data-past-block hidden>
+            <h3>Últimos encuentros</h3>
+            <div class="jd-stack" data-past-list data-jd></div>
+          </div>
+        </div>
       </div>
-    </div>
-    <div class="jd-cta__art" aria-hidden="true"><div class="jd-orb"></div><img src="assets/brand/jujuydev-llama-hd.webp" alt="" loading="lazy"></div>
-  </section>
+    </section>
 
-  <section class="jd-section" id="equipo">
-    <div class="jd-section__head">
-      <div><hr class="jd-rule"><h2 class="jd-display jd-display--l">Quiénes<br><span class="jd-hl">organizan</span></h2></div>
-      <p class="jd-team__intro">Gente de la comunidad que pone tiempo y ganas para armar los meetups, conseguir los lugares y empujar la comunidad tech del norte. ¿Querés sumarte a organizar? <a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Escribinos →</a></p>
-    </div>
-    <!-- EDIT: one "jd-person" per organizer. Social links are optional. Keep the open card last. -->
-    <div class="jd-team">
-      <article class="jd-person">
-        <div class="jd-person__photo">
-          <img src="assets/people/franco-duran-lg.webp" alt="" loading="lazy">
-          <span class="jd-person__mono" aria-hidden="true">FD</span>
-          <span class="jd-person__num">01</span>
+    <section class="section" id="colaboradores">
+      <div class="wrap">
+        <div data-reveal>
+          <h2>Quienes empujan este ecosistema</h2>
+          <p class="lead">Empresas, universidades, el Estado jujeño y redes aliadas. Diez sponsors acompañan el trabajo en Jujuy, entre ellos UCASAL, UNJu y SpaceX.</p>
         </div>
-        <h3 class="jd-person__name">Franco Duran</h3>
-        <p class="jd-person__role">Fundador · Software Developer</p>
-        <div class="jd-person__links"><a href="https://www.linkedin.com/in/francoduran23/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://github.com/FrancoDuran23" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="jd-person">
-        <div class="jd-person__photo">
-          <img src="assets/people/sol-salas-lg.webp" alt="" loading="lazy">
-          <span class="jd-person__mono" aria-hidden="true">SS</span>
-          <span class="jd-person__num">02</span>
+
+        <div class="logo-block">
+          <h3>Sponsors</h3>
+          <div class="marquee">
+            <div class="marquee__track">
+              <div class="marquee__set">
+                <a class="logo" href="https://www.labitconf.com/" target="_blank" rel="noopener"><img src="/assets/logos/labitconf.webp" alt="" width="256" height="199" loading="lazy"><span>LABITconf</span></a>
+                <a class="logo" href="https://celo.org/" target="_blank" rel="noopener"><img src="/assets/logos/celo.svg" alt="Celo" width="221" height="50" loading="lazy"></a>
+                <a class="logo" href="https://www.ripio.com/" target="_blank" rel="noopener"><img src="/assets/logos/ripio.svg" alt="Ripio" width="268" height="128" loading="lazy"></a>
+                <a class="logo" href="https://nerdearla.com/" target="_blank" rel="noopener"><img src="/assets/logos/nerdearla.webp" alt="Nerdearla" width="720" height="121" loading="lazy"></a>
+                <div class="logo"><img src="/assets/logos/cidej.webp" alt="" width="40" height="40" loading="lazy"><span>Fundación CIDEJ</span></div>
+                <a class="logo" href="https://www.sansalvadordejujuy.gob.ar/" target="_blank" rel="noopener"><img src="/assets/logos/municipalidad-ssj.webp" alt="Municipalidad de San Salvador de Jujuy" width="300" height="76" loading="lazy"></a>
+                <a class="logo" href="https://jujuy.gob.ar/" target="_blank" rel="noopener"><img src="/assets/logos/gobierno-jujuy.webp" alt="Gobierno de Jujuy" width="720" height="391" loading="lazy"></a>
+                <a class="logo" href="https://www.spacex.com/" target="_blank" rel="noopener"><img src="/assets/logos/spacex.svg" alt="SpaceX" width="400" height="50" loading="lazy"></a>
+                <a class="logo" href="https://www.ucasal.edu.ar/" target="_blank" rel="noopener"><img src="/assets/logos/ucasal-jujuy.webp" alt="UCASAL · Sede Jujuy" width="664" height="109" loading="lazy"></a>
+                <a class="logo" href="https://www.unju.edu.ar/" target="_blank" rel="noopener"><img src="/assets/logos/unju.webp" alt="Universidad Nacional de Jujuy" width="321" height="170" loading="lazy"></a>
+              </div>
+              <div class="marquee__set" aria-hidden="true">
+                <a class="logo" href="https://www.labitconf.com/" target="_blank" rel="noopener"><img src="/assets/logos/labitconf.webp" alt="" width="256" height="199" loading="lazy"><span>LABITconf</span></a>
+                <a class="logo" href="https://celo.org/" target="_blank" rel="noopener"><img src="/assets/logos/celo.svg" alt="Celo" width="221" height="50" loading="lazy"></a>
+                <a class="logo" href="https://www.ripio.com/" target="_blank" rel="noopener"><img src="/assets/logos/ripio.svg" alt="Ripio" width="268" height="128" loading="lazy"></a>
+                <a class="logo" href="https://nerdearla.com/" target="_blank" rel="noopener"><img src="/assets/logos/nerdearla.webp" alt="Nerdearla" width="720" height="121" loading="lazy"></a>
+                <div class="logo"><img src="/assets/logos/cidej.webp" alt="" width="40" height="40" loading="lazy"><span>Fundación CIDEJ</span></div>
+                <a class="logo" href="https://www.sansalvadordejujuy.gob.ar/" target="_blank" rel="noopener"><img src="/assets/logos/municipalidad-ssj.webp" alt="Municipalidad de San Salvador de Jujuy" width="300" height="76" loading="lazy"></a>
+                <a class="logo" href="https://jujuy.gob.ar/" target="_blank" rel="noopener"><img src="/assets/logos/gobierno-jujuy.webp" alt="Gobierno de Jujuy" width="720" height="391" loading="lazy"></a>
+                <a class="logo" href="https://www.spacex.com/" target="_blank" rel="noopener"><img src="/assets/logos/spacex.svg" alt="SpaceX" width="400" height="50" loading="lazy"></a>
+                <a class="logo" href="https://www.ucasal.edu.ar/" target="_blank" rel="noopener"><img src="/assets/logos/ucasal-jujuy.webp" alt="UCASAL · Sede Jujuy" width="664" height="109" loading="lazy"></a>
+                <a class="logo" href="https://www.unju.edu.ar/" target="_blank" rel="noopener"><img src="/assets/logos/unju.webp" alt="Universidad Nacional de Jujuy" width="321" height="170" loading="lazy"></a>
+              </div>
+            </div>
+          </div>
         </div>
-        <h3 class="jd-person__name">Sol Salas</h3>
-        <p class="jd-person__role">Cofundadora · Ciencia de Datos</p>
-        <div class="jd-person__links"><a href="https://linkedin.com/in/sol-salas-ds" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-      </article>
-      <article class="jd-person">
-        <div class="jd-person__photo">
-          <img src="assets/people/ignacio-martin-lg.webp" alt="" loading="lazy">
-          <span class="jd-person__mono" aria-hidden="true">IM</span>
-          <span class="jd-person__num">03</span>
+
+        <div class="logo-block">
+          <h3>Comunidades</h3>
+          <div class="marquee marquee--back">
+            <div class="marquee__track">
+              <div class="marquee__set">
+                <a class="logo" href="https://salta.dev" target="_blank" rel="noopener"><img src="/assets/logos/saltadev.webp" alt="" width="40" height="40" loading="lazy"><span>SaltaDev</span></a>
+                <a class="logo" href="https://cuyoconnect.com/" target="_blank" rel="noopener"><img src="/assets/logos/cuyoconnect.webp" alt="" width="40" height="40" loading="lazy"><span>CuyoConnect</span></a>
+                <a class="logo" href="https://crecimiento.build/" target="_blank" rel="noopener"><img src="/assets/logos/crecimientoar.webp" alt="" width="40" height="40" loading="lazy"><span>CrecimientoAR</span></a>
+                <a class="logo" href="https://superteam.ar/" target="_blank" rel="noopener"><img src="/assets/logos/superteam-argentina.svg" alt="Superteam Argentina" width="1000" height="170" loading="lazy"></a>
+                <a class="logo" href="https://formosa.dev.ar/" target="_blank" rel="noopener"><img src="/assets/logos/formosa-dev.webp" alt="Formosa.dev" width="480" height="480" loading="lazy"></a>
+                <a class="logo" href="https://mardelplata.dev.ar/" target="_blank" rel="noopener"><img src="/assets/logos/mardelplata-dev.webp" alt="Mar del Plata Dev" width="480" height="480" loading="lazy"></a>
+                <a class="logo" href="https://novasurecosistema.com/" target="_blank" rel="noopener"><img src="/assets/logos/novasur.webp" alt="" width="256" height="256" loading="lazy"><span>NovaSür</span></a>
+                <a class="logo" href="https://corrientes.dev.ar/" target="_blank" rel="noopener"><img src="/assets/logos/corrientes-dev.webp" alt="Corrientes Dev" width="415" height="520" loading="lazy"></a>
+                <a class="logo" href="https://www.argentinaspace.com/" target="_blank" rel="noopener"><img src="/assets/logos/argentina-space.webp" alt="Argentina Space" width="720" height="195" loading="lazy"></a>
+              </div>
+              <div class="marquee__set" aria-hidden="true">
+                <a class="logo" href="https://salta.dev" target="_blank" rel="noopener"><img src="/assets/logos/saltadev.webp" alt="" width="40" height="40" loading="lazy"><span>SaltaDev</span></a>
+                <a class="logo" href="https://cuyoconnect.com/" target="_blank" rel="noopener"><img src="/assets/logos/cuyoconnect.webp" alt="" width="40" height="40" loading="lazy"><span>CuyoConnect</span></a>
+                <a class="logo" href="https://crecimiento.build/" target="_blank" rel="noopener"><img src="/assets/logos/crecimientoar.webp" alt="" width="40" height="40" loading="lazy"><span>CrecimientoAR</span></a>
+                <a class="logo" href="https://superteam.ar/" target="_blank" rel="noopener"><img src="/assets/logos/superteam-argentina.svg" alt="Superteam Argentina" width="1000" height="170" loading="lazy"></a>
+                <a class="logo" href="https://formosa.dev.ar/" target="_blank" rel="noopener"><img src="/assets/logos/formosa-dev.webp" alt="Formosa.dev" width="480" height="480" loading="lazy"></a>
+                <a class="logo" href="https://mardelplata.dev.ar/" target="_blank" rel="noopener"><img src="/assets/logos/mardelplata-dev.webp" alt="Mar del Plata Dev" width="480" height="480" loading="lazy"></a>
+                <a class="logo" href="https://novasurecosistema.com/" target="_blank" rel="noopener"><img src="/assets/logos/novasur.webp" alt="" width="256" height="256" loading="lazy"><span>NovaSür</span></a>
+                <a class="logo" href="https://corrientes.dev.ar/" target="_blank" rel="noopener"><img src="/assets/logos/corrientes-dev.webp" alt="Corrientes Dev" width="415" height="520" loading="lazy"></a>
+                <a class="logo" href="https://www.argentinaspace.com/" target="_blank" rel="noopener"><img src="/assets/logos/argentina-space.webp" alt="Argentina Space" width="720" height="195" loading="lazy"></a>
+              </div>
+            </div>
+          </div>
         </div>
-        <h3 class="jd-person__name">Ignacio Martín</h3>
-        <p class="jd-person__role">Organización · Full-Stack Developer</p>
-        <div class="jd-person__links"><a href="https://github.com/ignaMartin22" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="jd-person">
-        <div class="jd-person__photo">
-          <img src="assets/people/daniel-palermo-lg.webp" alt="" loading="lazy">
-          <span class="jd-person__mono" aria-hidden="true">DP</span>
-          <span class="jd-person__num">04</span>
+
+        <p style="margin-top:28px"><a class="btn btn--ghost" href="mailto:jujuydev@gmail.com?subject=Quiero%20ser%20colaborador%20de%20jujuy.dev">Quiero sumarme como colaborador</a></p>
+      </div>
+    </section>
+
+    <section class="section" id="equipo">
+      <div class="wrap">
+        <h2>Quiénes organizan</h2>
+        <p class="lead">Personas de Jujuy que ponen tiempo para armar los encuentros, abrir las mesas por vertical y sostener esta red.</p>
+        <div class="team">
+          <article class="person">
+            <img src="/assets/people/franco-duran-lg.webp" alt="Franco Duran" loading="lazy">
+            <h3>Franco Duran</h3>
+            <p>Fundador</p>
+            <p><a href="https://www.linkedin.com/in/francoduran23/" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+          </article>
+          <article class="person">
+            <img src="/assets/people/sol-salas-lg.webp" alt="Sol Salas" loading="lazy">
+            <h3>Sol Salas</h3>
+            <p>Cofundadora · Ciencia de datos</p>
+            <p><a href="https://linkedin.com/in/sol-salas-ds" target="_blank" rel="noopener">LinkedIn ↗</a></p>
+          </article>
+          <article class="person">
+            <img src="/assets/people/ignacio-martin-lg.webp" alt="Ignacio Martín" loading="lazy">
+            <h3>Ignacio Martín</h3>
+            <p>Organización</p>
+            <p><a href="https://github.com/ignaMartin22" target="_blank" rel="noopener">GitHub ↗</a></p>
+          </article>
+          <article class="person">
+            <h3>Este lugar puede ser tuyo</h3>
+            <p>Organizar encuentros, moderar el grupo o mantener este sitio.</p>
+            <p><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Quiero ayudar →</a></p>
+          </article>
         </div>
-        <h3 class="jd-person__name">Daniel Palermo</h3>
-        <p class="jd-person__role">Organización · Ciberseguridad</p>
-        <div class="jd-person__links"><a href="https://github.com/DanielPalermoo" target="_blank" rel="noopener">GitHub ↗</a></div>
-      </article>
-      <article class="jd-person jd-person--open">
-        <div class="jd-person__photo">
-          <span class="jd-person__mono" aria-hidden="true">VOS</span>
-          <span class="jd-person__num">05</span>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap">
+        <h2>Preguntas</h2>
+        <div class="faq">
+          <details open>
+            <summary>¿Hace falta un perfil técnico para participar?</summary>
+            <p>No. Los encuentros están abiertos a empresas, profesionales, industrias y personas de Jujuy. Lo que importa es el problema real y las ganas de aplicar IA con criterio.</p>
+          </details>
+          <details>
+            <summary>¿Cuánto cuesta participar?</summary>
+            <p>Los encuentros abiertos no tienen costo de entrada. El grupo de WhatsApp y los canales tampoco piden pago.</p>
+          </details>
+          <details>
+            <summary>¿Cómo propongo un encuentro o una mesa?</summary>
+            <p>Escribinos a <a href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a> con la idea. Coordinamos formato y fecha cuando esté confirmada.</p>
+          </details>
         </div>
-        <h3 class="jd-person__name">Este lugar puede ser tuyo</h3>
-        <p class="jd-person__role">Organizar eventos, moderar el grupo o mantener este sitio.</p>
-        <div class="jd-person__links"><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Quiero ayudar →</a></div>
-      </article>
-    </div>
-  </section>
+        <p><a href="/faq/">Todas las preguntas →</a></p>
+      </div>
+    </section>
+
+    <section class="cta" id="contacto">
+      <div class="wrap">
+        <h2>Ser arquitectos del futuro, no víctimas de él</h2>
+        <p class="lead">Si tu empresa, tu industria o tu equipo en Jujuy quiere aplicar IA de frontera y automatizaciones, escribinos.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Entrar al grupo</a>
+          <a class="btn btn--ghost" href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <footer class="jd-footer">
-    <div class="jd-footer__top">
-      <div class="jd-footer__brand">
-        <a href="./" aria-label="jujuy.dev — inicio"><img src="assets/brand/jujuydev-logo.webp" alt="jujuy.dev" width="167" height="34"></a>
-        <p class="jd-footer__tagline">Código con altura,<br>desde el norte argentino.</p>
-        <ul class="jd-footer__social">
-          <li><a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
-          <li><a href="https://x.com/JujuyDevAr" target="_blank" rel="noopener">X ↗</a></li>
-          <li><a href="https://github.com/FrancoDuran23/jujuy_dev" target="_blank" rel="noopener">GitHub ↗</a></li>
-          <li><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">WhatsApp ↗</a></li>
-        </ul>
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <a class="brand" href="/" aria-label="jujuy.dev — inicio">
+          <img src="/assets/brand/logo-mark-on-dark.png" alt="" width="42" height="29">
+          <span>jujuy.dev</span>
+        </a>
+        <p class="muted">IA de frontera, automatizaciones y agentes para la economía real de Jujuy.</p>
+        <p><a href="https://www.instagram.com/jujuy.dev/">Instagram</a> · <a href="https://x.com/JujuyDevAr">X</a> · <a href="https://github.com/FrancoDuran23/jujuy_dev">GitHub</a> · <a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq">WhatsApp</a></p>
       </div>
-      <nav class="jd-footer__cols" aria-label="Pie de página">
+      <nav class="footer__cols" aria-label="Pie de página">
         <div>
-          <h2>Comunidad</h2>
+          <h2>Red</h2>
           <ul>
-            <li><a href="eventos/">Eventos</a></li>
-            <li><a href="comunidad/">Comunidad</a></li>
+            <li><a href="/eventos/">Eventos</a></li>
+            <li><a href="/comunidad/">Canales</a></li>
             <li><a href="#equipo">Equipo</a></li>
-            <li><a href="faq/">Preguntas</a></li>
+            <li><a href="/faq/">Preguntas</a></li>
           </ul>
         </div>
         <div>
-          <h2>Recursos</h2>
+          <h2>Trabajo</h2>
           <ul>
-            <li><a href="proyectos/">Proyectos</a></li>
-            <li><a href="oportunidades/">Oportunidades</a></li>
-            <li><a href="recursos/">Recursos</a></li>
-            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Cómo contribuir</a></li>
+            <li><a href="/proyectos/">Proyectos</a></li>
+            <li><a href="/oportunidades/">Oportunidades</a></li>
+            <li><a href="/recursos/">Recursos</a></li>
           </ul>
         </div>
         <div>
           <h2>Contacto</h2>
           <ul>
             <li><a href="mailto:jujuydev@gmail.com">jujuydev@gmail.com</a></li>
-            <li><a href="https://chat.whatsapp.com/Bj1KKgjcLue2FOVuX8osmq" target="_blank" rel="noopener">Grupo de WhatsApp</a></li>
-            <li><a href="mailto:jujuydev@gmail.com?subject=Quiero%20ser%20colaborador%20de%20JujuyDev">Ser colaborador</a></li>
+            <li><a href="https://luma.com/jujuydev">Luma</a></li>
           </ul>
         </div>
         <div>
           <h2>Legal</h2>
           <ul>
-            <li><a href="codigo-de-conducta/">Código de conducta</a></li>
-            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE" target="_blank" rel="noopener">Licencia MIT</a></li>
+            <li><a href="/codigo-de-conducta/">Normas de convivencia</a></li>
+            <li><a href="https://github.com/FrancoDuran23/jujuy_dev/blob/main/LICENSE">Licencia MIT</a></li>
           </ul>
         </div>
       </nav>
     </div>
-    <div class="jd-footer__bar">
-      <span>© <span data-year>2026</span> Jujuy<span class="jd-dev">Dev</span> · Jujuy, Argentina</span>
-      <span>Hecho con cariño desde Jujuy</span>
+    <div class="wrap footer__bar">
+      <span>© <span data-year>2026</span> jujuy.dev · Jujuy, Argentina</span>
+      <span>Hecho en Jujuy</span>
     </div>
   </footer>
-</div>
 
-  <script src="assets/jd-nav.js?v=2026-10-17c" defer></script>
-  <script src="assets/jd-home.js?v=2026-12-18" defer></script>
-  <script src="assets/calendario.js?v=2026-12-18" defer></script>
+  <script src="/assets/calendario.js" defer></script>
 </body>
 </html>
