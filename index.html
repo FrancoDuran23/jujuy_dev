@@ -86,16 +86,16 @@
   <link rel="preload" as="image" href="assets/brand/jujuydev-llama-hd.webp" type="image/webp">
   <!-- Bump the version whenever the CSS changes, so browsers do not keep a stale copy. -->
   <link rel="stylesheet" href="css/tokens.css?v=2026-10-17">
-  <link rel="stylesheet" href="css/jd.css?v=2026-12-21j">
+  <link rel="stylesheet" href="css/jd.css?v=20261221b">
 </head>
 <body>
 <div class="jd">
   <a class="jd-skip" href="#somos">Saltar al contenido</a>
 
   <header class="jd-nav">
-    <a href="./" aria-label="jujuy.dev — inicio">
-      <img class="jd-nav__logo jd-logo-light" src="assets/logo.svg" alt="jujuy.dev" width="42" height="29">
-      <img class="jd-nav__logo jd-logo-dark" src="assets/logo.svg" alt="jujuy.dev" width="42" height="29">
+    <a class="jd-brand" href="./" aria-label="jujuy.dev — inicio">
+      <img class="jd-nav__logo" src="assets/logo.svg" alt="" width="42" height="29">
+      <span class="jd-brand__text">jujuy<span class="jd-brand__dev">.dev</span></span>
     </a>
     <button class="jd-nav__toggle" type="button" aria-expanded="false" aria-controls="jd-nav-links">Menú</button>
     <nav aria-label="Principal">
@@ -161,7 +161,7 @@
           <div><dt>gratis y open source</dt><dd>100%</dd></div>
         </dl>
       </div>
-      <figure class="jd-about__art jd-about__art--wide" style="margin:0"><img src="assets/fotos/encuentro-grupal-aula.webp" alt="Foto grupal de un encuentro en el aula, con todo el grupo frente al pizarrón" width="1800" height="832" loading="lazy" decoding="async"></figure>
+      <figure class="jd-about__art jd-about__art--wide" style="margin:0"><img src="assets/fotos/evento-grupal-cerros.webp" alt="Foto grupal de la comunidad jujuy.dev en la terraza de un evento, con los cerros de fondo" width="1200" height="900" loading="lazy" decoding="async"></figure>
     </div>
 
     <div class="jd-pillars">
@@ -213,7 +213,7 @@
       <button class="jd-tren-shot jd-tren-e" type="button" data-full="assets/fotos/tren-solar-03.webp"><img src="assets/fotos/tren-solar-03.webp" alt="Foto grupal de la hackatón del Tren Solar frente a la estación" style="object-position:50% 78%" loading="lazy" decoding="async"></button>
       <button class="jd-tren-shot jd-tren-f" type="button" data-full="assets/fotos/tren-pitch-03.webp"><img src="assets/fotos/tren-pitch-03.webp" alt="Participante presentando su proyecto con micrófono a bordo del Tren Solar" style="object-position:50% 45%" loading="lazy" decoding="async"></button>
       <button class="jd-tren-shot jd-tren-g" type="button" data-full="assets/fotos/tren-pitch-02.webp"><img src="assets/fotos/tren-pitch-02.webp" alt="Participante haciendo su pitch en el Tren Solar, con la Quebrada en la ventana" style="object-position:62% 30%" loading="lazy" decoding="async"></button>
-      <button class="jd-tren-shot jd-tren-h" type="button" data-full="assets/fotos/tren-quebrada-03.webp"><img src="assets/fotos/tren-quebrada-03.webp" alt="El Tren Solar detenido en la estación de la Quebrada" style="object-position:35% 48%" loading="lazy" decoding="async"></button>
+      <button class="jd-tren-shot jd-tren-h" type="button" data-full="assets/fotos/tren-hackathon-07.webp"><img src="assets/fotos/tren-hackathon-07.webp" alt="Equipos programando juntos en el salón durante la hackatón del Tren Solar" style="object-position:50% 30%" loading="lazy" decoding="async"></button>
       <button class="jd-tren-shot jd-tren-i" type="button" data-full="assets/fotos/tren-hackathon-04.webp"><img src="assets/fotos/tren-hackathon-04.webp" alt="Participante trabajando con una notebook frente a los cerros" style="object-position:58% 22%" loading="lazy" decoding="async"></button>
       <div class="jd-tren-extra" data-tren-extra hidden>
         <button class="jd-tren-shot jd-tren-l" type="button" data-full="assets/fotos/tren-hackathon-06.webp"><img src="assets/fotos/tren-hackathon-06.webp" alt="Mesas de trabajo con notebooks durante la hackatón" style="object-position:50% 42%" loading="lazy" decoding="async"></button>
@@ -480,7 +480,7 @@
   <footer class="jd-footer">
     <div class="jd-footer__top">
       <div class="jd-footer__brand">
-        <a href="./" aria-label="jujuy.dev — inicio"><img src="assets/logo.svg" alt="jujuy.dev" width="48" height="33"></a>
+        <a class="jd-brand jd-brand--footer" href="./" aria-label="jujuy.dev — inicio"><img src="assets/logo.svg" alt="" width="48" height="33"><span class="jd-brand__text">jujuy<span class="jd-brand__dev">.dev</span></span></a>
         <p class="jd-footer__tagline">Democratizamos la inteligencia artificial<br>en Jujuy.</p>
         <ul class="jd-footer__social">
           <li><a href="https://www.instagram.com/jujuy.dev/" target="_blank" rel="noopener">Instagram ↗</a></li>
@@ -536,6 +536,6 @@
   <script src="assets/jd-home.js?v=2026-12-21b" defer></script>
   <script src="assets/calendario.js?v=2026-12-18" defer></script>
   <script src="assets/tren-gallery.js?v=2026-12-21" defer></script>
-  <script type="module" src="assets/verticales-3d.js?v=2026-12-21r"></script>
+  <script type="module" src="assets/verticales-3d.js?v=20261221b"></script>
 </body>
 </html>

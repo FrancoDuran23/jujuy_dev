@@ -197,7 +197,7 @@
 .jd-about__art { position: relative; aspect-ratio: 1; border-radius: var(--radius-tile); overflow: hidden; box-shadow: var(--shadow-tile); }
 .jd-about__art img { width: 100%; height: 100%; object-fit: cover; display: block; }
 .jd-about__art--wide { aspect-ratio: 1800 / 832; }
-.jd-about__art--wide img { object-position: 50% 42%; }
+.jd-about__art--wide img { object-position: 50% 80%; }
 .jd-verticales { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--space-3); margin: var(--space-8) 0; }
 .jd-vertical { display: flex; flex-direction: column; align-items: stretch; gap: 6px; border: 1.5px solid var(--ink); background: var(--paper-raised); color: var(--ink); padding: 0 0 var(--space-3); text-align: left; cursor: pointer; }
 .jd-vertical canvas { width: 100%; height: 188px; display: block; background: linear-gradient(180deg, #fbfbf7, #f6f3ff 55%, #ede8ff); }
@@ -483,3 +483,17 @@ a.jd-logo:hover { background: #ffffff; }
 }
 
 @media (max-width: 420px) { .jd-nav__logo { height: 24px; } }
+
+/* ---------- Brand lockup: isotipo + «jujuy.dev» wordmark ---------- */
+.jd-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); flex: none; }
+.jd-brand .jd-nav__logo, .jd-brand img { height: 30px; width: auto; display: block; flex: none; }
+.jd-brand__text { font: 800 22px/1 var(--font-sans); letter-spacing: -.02em; color: var(--ink); white-space: nowrap; }
+.jd-brand__dev { color: var(--violet); }
+.jd-brand--footer img { height: 34px; }
+.jd-brand--footer .jd-brand__text { font-size: 26px; }
+.jd-footer__brand .jd-brand img { height: 34px; }
+@media (max-width: 420px) { .jd-brand .jd-nav__logo { height: 24px; } .jd-brand__text { font-size: 18px; } .jd-brand { gap: 8px; } }
+/* El footer tiene fondo claro fijo en ambos temas: el wordmark usa sus colores propios. */
+.jd-footer .jd-brand__text { color: var(--f-ink); }
+.jd-footer .jd-brand__dev { color: #7b37e5; }
+.jd-footer .jd-brand:hover .jd-brand__text, .jd-footer .jd-brand:hover .jd-brand__dev { color: #7b37e5; }

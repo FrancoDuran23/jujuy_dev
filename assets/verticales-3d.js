@@ -6,8 +6,15 @@
   if (!cards.length) return;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+  // Safari/iOS (WebKit): su WebGPU todavía dibuja bandas grises en las sombras y la transparencia de los
+  // dioramas; ahí usamos WebGL, que es estable. Con ?webgpu en la URL se fuerza WebGPU para pruebas.
+  const ua = navigator.userAgent || "";
+  const isWebKit = /iP(hone|ad|od)/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)
+    || (/Safari\//.test(ua) && !/Chrome|Chromium|CriOS|FxiOS|Edg|Android/.test(ua));
+  const forceWebGPU = /[?&]webgpu/.test(location.search);
+
   async function loadThree() {
-    if (navigator.gpu) {
+    if (navigator.gpu && (!isWebKit || forceWebGPU)) {
       try {
         const adapter = await navigator.gpu.requestAdapter();
         if (adapter) return { THREE: await import("./vendor/three.webgpu.js"), webgpu: true };
@@ -326,13 +333,6 @@
     g.addColorStop(0, "rgba(255,255,255,1)");
     g.addColorStop(0.25, "rgba(255,255,255,0.55)");
     g.addColorStop(1, "rgba(255,255,255,0)");
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  }, true);
-  T.shadow = canvasTexture(256, 256, (ctx, w, h) => {
-    const g = ctx.createRadialGradient(w / 2, h / 2, 0, w / 2, h / 2, w / 2);
-    g.addColorStop(0, "rgba(0,0,0,0.65)");
-    g.addColorStop(0.6, "rgba(0,0,0,0.3)");
-    g.addColorStop(1, "rgba(0,0,0,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
   }, true);
 
@@ -1522,7 +1522,7 @@
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.02;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
 
   function studioEnvironment() {
     const env = new THREE.Scene();
@@ -1562,6 +1562,7 @@
     key.shadow.mapSize.set(1024, 1024);
     const sc = key.shadow.camera;
     sc.left = -2; sc.right = 2; sc.top = 2.2; sc.bottom = -2; sc.near = 0.5; sc.far = 12;
+    key.shadow.radius = 2;
     key.shadow.bias = -0.0004;
     key.shadow.normalBias = 0.015;
     scene.add(key, key.target);
@@ -1659,9 +1660,32 @@
   }
 
   const views = [];
-  // Sombra de contacto bajo cada pedestal: en modo día el fondo es claro y el negro pleno
-  // se ve como una mancha oscura dura, sobre todo bajo los pisos oscuros (Industria y Salud).
-  const contactShadows = [];
+  // Sombra de contacto bajo cada pedestal. Se pinta en el canvas 2D (entre el fondo y la escena 3D) y no como un
+  // plano con textura dentro de la escena: así no depende del filtrado, el wrap ni la transparencia de la GPU
+  // (en Safari iOS ese plano de 3,8 × 3,8 dejaba rayas diagonales grises fuera del pedestal).
+  let contactAlpha = 1;
+  const CONTACT_Y = -0.205, CONTACT_HALF = 1.9;
+  const _c0 = V(), _cx = V(), _cz = V();
+  function drawContactShadow(view) {
+    const { ctx, canvas, camera } = view;
+    const toScreen = (v, x, z) => {
+      v.set(x, CONTACT_Y, z).project(camera);
+      return [(v.x + 1) / 2 * canvas.width, (1 - v.y) / 2 * canvas.height];
+    };
+    const [cx, cy] = toScreen(_c0, 0, 0);
+    const [ax, ay] = toScreen(_cx, CONTACT_HALF, 0);
+    const [bx, by] = toScreen(_cz, 0, CONTACT_HALF);
+    const g = ctx.createRadialGradient(0, 0, 0, 0, 0, 1);
+    g.addColorStop(0, "rgba(0,0,0,0.65)");
+    g.addColorStop(0.6, "rgba(0,0,0,0.3)");
+    g.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.save();
+    ctx.globalAlpha = contactAlpha;
+    ctx.setTransform(ax - cx, ay - cy, bx - cx, by - cy, cx, cy);
+    ctx.fillStyle = g;
+    ctx.fillRect(-1, -1, 2, 2);
+    ctx.restore();
+  }
   for (const card of cards) {
     const kind = card.getAttribute("data-vertical");
     const spec = builders[kind];
@@ -1672,11 +1696,6 @@
       scene.environmentIntensity = 0.75;
     }
     lightRig(scene, spec);
-    const contact = new THREE.Mesh(new THREE.PlaneGeometry(3.8, 3.8), new THREE.MeshBasicMaterial({ map: T.shadow, transparent: true, depthWrite: false }));
-    contactShadows.push(contact.material);
-    contact.rotation.x = -Math.PI / 2;
-    contact.position.y = -0.205;
-    scene.add(contact);
     const built = spec.build();
     scene.add(built.group);
     const camera = new THREE.PerspectiveCamera(28, 1.7, 0.05, 40);
@@ -1751,6 +1770,7 @@
     const { ctx, canvas } = view;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(bg, 0, 0);
+    drawContactShadow(view);
     ctx.drawImage(glCanvas, 0, 0, canvas.width, canvas.height);
     view.dirty = false;
     view.draws += 1;
@@ -1881,8 +1901,7 @@
   });
 
   function paintContactShadows() {
-    const opacity = isDark() ? 1 : 0.42;
-    contactShadows.forEach((m) => { m.opacity = opacity; });
+    contactAlpha = isDark() ? 1 : 0.42;
   }
   applyTheme(isDark());
   paintContactShadows();
